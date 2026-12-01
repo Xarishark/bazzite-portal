@@ -7,7 +7,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/bazzite-portal/app/"
 "\n"
 "POT-Creation-Date: 2026-11-11 11:31+0100\n"
-"PO-Revision-Date: 2026-12-01 22:04+0000\n"
+"PO-Revision-Date: 2026-12-01 22:13+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/bazzite-portal/"
@@ -62,7 +62,7 @@ msgid ""
 "A downloaded file failed checksum verification. Try again later and check "
 "the operation log if the problem continues."
 msgstr ""
-"En hämtad fil klarade inte kontrollsummekontrollen. Försök igen senare och "
+"Kontrollsumman för en hämtad fil stämde inte. Försök igen senare och "
 "kontrollera åtgärdsloggen om problemet kvarstår."
 
 #: bazzite_portal/core/errors.py:72
@@ -269,7 +269,9 @@ msgstr ""
 
 #: bazzite_portal/maintenance/cancel_pending.py:68
 msgid "The pending deployment is pinned or its pin state is unknown."
-msgstr "Den väntande driftsättningen är fäst eller så är dess fäststatus okänd."
+msgstr ""
+"Den väntande driftsättningen är fäst eller så är statusen för fästningen "
+"okänd."
 
 #: bazzite_portal/maintenance/channel_switch.py:63
 #, python-brace-format
@@ -355,7 +357,7 @@ msgstr ""
 
 #: bazzite_portal/maintenance/logs.py:147
 msgid "Some operation output was unavailable or omitted."
-msgstr "Viss åtgärdsutdata saknades eller utelämnades."
+msgstr "En del utdata från åtgärden saknades eller utelämnades."
 
 #: bazzite_portal/maintenance/reset_layers.py:47
 #: bazzite_portal/ui/maintenance.py:817
@@ -1070,7 +1072,7 @@ msgstr "Väntar på start"
 
 #: bazzite_portal/ui/application.py:2085 bazzite_portal/ui/application.py:2137
 msgid "Skipped"
-msgstr "Hoppades över"
+msgstr "Överhoppat"
 
 #: bazzite_portal/ui/application.py:2094
 #, no-python-format, python-brace-format
@@ -1623,7 +1625,7 @@ msgstr "Förhandsgranska kommande ändringar; kan vara mindre stabila"
 #: bazzite_portal/ui/image_wizard.py:63
 #, python-brace-format
 msgid "Patch {number}"
-msgstr "Uppdatering {number}"
+msgstr "Patchnivå {number}"
 
 #: bazzite_portal/ui/image_wizard.py:127 bazzite_portal/ui/image_wizard.py:269
 #: bazzite_portal/ui/image_wizard.py:320
@@ -1685,7 +1687,7 @@ msgstr "Lyckades"
 
 #: bazzite_portal/ui/maintenance.py:36 bazzite_portal/ui/maintenance.py:1445
 msgid "Refresh"
-msgstr "Uppdatera systeminfo"
+msgstr "Uppdatera systeminformationen"
 
 #: bazzite_portal/ui/maintenance.py:68
 #, python-brace-format
@@ -2278,8 +2280,8 @@ msgid ""
 msgstr ""
 "Detta tar bort cachad uppdateringsdata som kan behöva hämtas igen senare. Om "
 "en driftsättning väntar ska du först avbryta den med Avbryt väntande "
-"driftsättning; cachetömningen avbryter inte driftsättningen åt dig. Ingen "
-"omstart krävs."
+"driftsättning; rensningen av cachen avbryter inte driftsättningen åt dig. "
+"Ingen omstart krävs."
 
 #: bazzite_portal/ui/maintenance.py:901
 msgid "Clear cache"
@@ -2294,7 +2296,7 @@ msgstr ""
 
 #: bazzite_portal/ui/maintenance.py:945
 msgid "The cache cleanup request failed."
-msgstr "Begäran om cachrensning misslyckades."
+msgstr "Begäran om att rensa cachen misslyckades."
 
 #: bazzite_portal/ui/maintenance.py:975
 msgid "Rebase release channel"
@@ -2320,7 +2322,7 @@ msgstr "Misslyckades · {error}"
 
 #: bazzite_portal/ui/maintenance.py:1123
 msgid "Preparing cache cleanup…"
-msgstr "Förbereder cachrensning…"
+msgstr "Förbereder rensning av cachen…"
 
 #: bazzite_portal/ui/maintenance.py:1124
 msgid "Preparing deployment cancellation…"
@@ -2389,7 +2391,7 @@ msgstr ""
 
 #: bazzite_portal/ui/maintenance.py:1287 bazzite_portal/ui/maintenance.py:1288
 msgid "Remove"
-msgstr "Ta bort"
+msgstr "Avinstallera"
 
 #: bazzite_portal/ui/maintenance.py:1291
 msgid "Review the selected packages before removal"
@@ -2417,7 +2419,7 @@ msgstr "Ta bort · handkontrollsknapp"
 
 #: bazzite_portal/ui/maintenance.py:1422
 msgid "Layered package information is unavailable."
-msgstr "Information om systemlagerpaket är inte tillgänglig."
+msgstr "Information om skiktade paket är inte tillgänglig."
 
 #: bazzite_portal/ui/maintenance.py:1423
 msgid "Layered packages"
