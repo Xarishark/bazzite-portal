@@ -7,7 +7,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/bazzite-portal/app/"
 "\n"
 "POT-Creation-Date: 2026-11-11 11:31+0100\n"
-"PO-Revision-Date: 2026-11-30 00:38+0000\n"
+"PO-Revision-Date: 2026-12-15 05:19+0000\n"
 "Last-Translator: Crono <epochvoyager@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "bazzite-portal/app/pt_BR/>\n"
@@ -15,7 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 
 #: bazzite_portal/artwork/appearance.py:15
@@ -1059,11 +1059,11 @@ msgstr "Registro de alterações"
 
 #: bazzite_portal/ui/application.py:2033
 msgid "No log output available yet."
-msgstr ""
+msgstr "Nenhum registro disponível ainda."
 
 #: bazzite_portal/ui/application.py:2036 bazzite_portal/ui/application.py:2477
 msgid "Update log"
-msgstr ""
+msgstr "Registros de atualização"
 
 #: bazzite_portal/ui/application.py:2054 bazzite_portal/ui/application.py:2514
 #, python-brace-format
@@ -1071,85 +1071,89 @@ msgid ""
 "An {rpm_ostree} transaction is active. Wait for it to finish before updating "
 "or restarting."
 msgstr ""
+"Uma operação {rpm_ostree} está em andamento. Aguarde seu término antes de "
+"atualizar ou reiniciar."
 
 #: bazzite_portal/ui/application.py:2065 bazzite_portal/ui/application.py:2146
 msgid "Finished · awaiting update result"
-msgstr ""
+msgstr "Completo · aguardando resultados da atualização"
 
 #: bazzite_portal/ui/application.py:2070
 msgid "Completed"
-msgstr ""
+msgstr "Completo"
 
 #: bazzite_portal/ui/application.py:2075 bazzite_portal/ui/maintenance.py:22
 msgid "Failed"
-msgstr ""
+msgstr "Falhou"
 
 #: bazzite_portal/ui/application.py:2080
 msgid "Waiting to start"
-msgstr ""
+msgstr "Aguardando"
 
 #: bazzite_portal/ui/application.py:2085 bazzite_portal/ui/application.py:2137
 msgid "Skipped"
-msgstr ""
+msgstr "Dispensou"
 
 #: bazzite_portal/ui/application.py:2094
 #, no-python-format, python-brace-format
 msgid "{percent}% complete"
-msgstr ""
+msgstr "{percent}% completo"
 
 #: bazzite_portal/ui/application.py:2108
 msgid "In progress"
-msgstr ""
+msgstr "Em andamento"
 
 #: bazzite_portal/ui/application.py:2112 bazzite_portal/ui/application.py:2137
 msgid "Status unavailable"
-msgstr ""
+msgstr "Status indisponível"
 
 #: bazzite_portal/ui/application.py:2132 bazzite_portal/ui/application.py:2498
 msgid "Update step"
-msgstr ""
+msgstr "Etapa de atualização"
 
 #: bazzite_portal/ui/application.py:2135
 #, python-brace-format
 msgid "{bazzite} System"
-msgstr ""
+msgstr "Sistema {bazzite}"
 
 #: bazzite_portal/ui/application.py:2137
 msgid "Waiting to update"
-msgstr ""
+msgstr "Aguardando pra atualizar"
 
 #: bazzite_portal/ui/application.py:2140
 msgid "Update failed. Open the update log for details."
 msgstr ""
+"A atualização falhou. Para mais detalhes, verifique os registros de "
+"atualização."
 
 #: bazzite_portal/ui/application.py:2142
 msgid "No system update is available."
-msgstr ""
+msgstr "Nenhuma atualização de sistema disponível."
 
 #: bazzite_portal/ui/application.py:2148
 msgid "Updated"
-msgstr ""
+msgstr "Atualizado"
 
 #: bazzite_portal/ui/application.py:2150
 msgid "New version ready on next restart"
-msgstr ""
+msgstr "A nova versão será usada após reiniciar"
 
 #: bazzite_portal/ui/application.py:2152 bazzite_portal/updates/monitor.py:1475
 msgid "Reading update progress…"
-msgstr ""
+msgstr "Verificando progresso na atualização…"
 
 #: bazzite_portal/ui/application.py:2174
 msgid "Logs unavailable"
-msgstr ""
+msgstr "Registros indisponíveis"
 
 #: bazzite_portal/ui/application.py:2176
 msgid "No module log output"
-msgstr ""
+msgstr "Nenhum registro de módulos presente"
 
 #: bazzite_portal/ui/application.py:2246
 #, python-brace-format
 msgid "Restart {bazzite}?"
-msgstr ""
+msgstr "Reiniciar o {bazzite}?"
 
 #: bazzite_portal/ui/application.py:2246
 #, python-brace-format
@@ -1157,18 +1161,23 @@ msgid ""
 "All update steps have finished. Restart now to start the prepared {bazzite} "
 "version. Save your work before continuing."
 msgstr ""
+"Todas as etapas de atualização foram concluídas. Reinicie agora para "
+"utilizar a versão pendente do {bazzite}. Antes de prosseguir, salve seu "
+"trabalho."
 
 #: bazzite_portal/ui/application.py:2246 bazzite_portal/ui/application.py:2532
 msgid "Restart"
-msgstr ""
+msgstr "Reiniciar"
 
 #: bazzite_portal/ui/application.py:2303
 msgid "This release has no written notes."
-msgstr ""
+msgstr "Não há notas escritas pra esta versão."
 
 #: bazzite_portal/ui/application.py:2307
 msgid "Could not load the changelog. Try again later."
 msgstr ""
+"Não foi possível carregar as notas de atualização. Tente novamente mais "
+"tarde."
 
 #: bazzite_portal/ui/application.py:2307
 msgid "No matching release notes were found."
