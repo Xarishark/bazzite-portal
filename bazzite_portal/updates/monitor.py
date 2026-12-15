@@ -21,6 +21,7 @@ from bazzite_portal.updates.model import (
     pending_deployment,
     MAX_LOG_BYTES,
     MAX_LOG_LINES,
+    MAX_MANUAL_PACKAGES,
     MAX_MODULE_STEPS,
 )
 from bazzite_portal.updates import journal as update_journal
@@ -1686,6 +1687,11 @@ class Monitor:
                 current.update(status="success", fraction=None)
             if self._active_module == identity:
                 self._active_module = ""
+        elif kind == "manual_action":
+            # Skipped casks do not change the step's result; they are a note.
+            current = self._modules.get(identity)
+            if current is not None:
+                current["manual"] = list(dict.fromkeys(current.get("manual", []) + event["packages"]))[:MAX_MANUAL_PACKAGES]
         elif kind == "failed":
             current = self._modules.get(identity)
             if current is not None:

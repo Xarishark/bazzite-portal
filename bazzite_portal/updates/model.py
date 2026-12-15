@@ -12,6 +12,9 @@ MAX_LOG_LINES = 1500
 MAX_LOG_BYTES = 256 * 1024
 MAX_MODULE_STEPS = 64
 MAX_PACKAGE_ITEMS = 1024
+MAX_MANUAL_PACKAGES = 32
+# Brew formula/cask names, optionally tap-qualified (user/tap/name).
+_BREW_NAME = re.compile(r"[a-zA-Z0-9_][a-zA-Z0-9_+@.-]{0,127}(?:/[a-zA-Z0-9_][a-zA-Z0-9_+@.-]{0,127}){0,2}")
 METERED_SKIP_REASON = N_("Updates skipped because the network connection is metered.")
 UUPD_MODULES = (
     ("system", N_("System"), N_("Operating system")),
@@ -460,6 +463,15 @@ def update_event(line):
             "error": _event_error(data.get("error")) or msg,
         }
     module_name = data.get("module")
+    # UUPD runs Brew without sudo, so casks needing it are skipped and listed:
+    # by the Brew driver ("casks") and again in the run summary ("packages").
+    manual = (data.get("casks") if module_name == "brew" else
+              data.get("packages") if msg == "Some updates need manual action" and module_name is None else None)
+    if isinstance(manual, list):
+        names = [name for name in manual if isinstance(name, str) and _BREW_NAME.fullmatch(name)]
+        if names:
+            return {"kind": "manual_action", "id": "brew", "packages": list(dict.fromkeys(names))[:MAX_MANUAL_PACKAGES]}
+        return None
     configuration = data.get("module_configuration")
     # Only the Portal's update steps get rows; UUPD's firmware notification
     # check (and any module added later) stays in the log only.
@@ -582,6 +594,21 @@ def planned_modules(config_text=None):
             "source": "config",
         })
     return rows
+
+
+def manual_packages(module):
+    """Validated Brew names that UUPD skipped because they need sudo."""
+    names = module.get("manual") if isinstance(module, dict) else None
+    if not isinstance(names, list):
+        return []
+    valid = [name for name in names if isinstance(name, str) and _BREW_NAME.fullmatch(name)]
+    return list(dict.fromkeys(valid))[:MAX_MANUAL_PACKAGES]
+
+
+def manual_action_note(names):
+    """English note for skipped casks; the command is the one UUPD suggests."""
+    return C_("Some Brew apps need administrator rights and were skipped: {apps}. To update them, run in a terminal: brew upgrade --cask {command}",
+              apps=", ".join(names), command=" ".join(names))
 
 
 def module_steps(plan, observed, result):

@@ -35,7 +35,7 @@ from bazzite_portal.core.i18n import C_, N_, _, channel_name, format_message
 from bazzite_portal.core.errors import error_text, public_error
 from bazzite_portal.input.prompts import set_prompt_visible
 from bazzite_portal.ui import system_info as system_presentation
-from bazzite_portal.updates.model import Snapshot
+from bazzite_portal.updates.model import Snapshot, manual_action_note, manual_packages
 from bazzite_portal.updates.release_notes import fetch_release_notes
 
 NOTIFICATION_THEMES_ENABLED = True
@@ -2162,9 +2162,14 @@ class Window(Adw.ApplicationWindow, SystemManagementUI):
                 row.controller_exclude_focus = True
                 self.update_steps_box.append(row)
             row.set_title(format_message(name))
-            # A failure explains what to do next, so it must not be cut off.
-            row.set_subtitle_lines(0 if status == "failed" else 1)
-            row.set_subtitle(format_message(detail))
+            # Casks UUPD skipped for needing sudo; the step result is unchanged.
+            manual = manual_packages(module) if status in {"success", "failed"} else []
+            # A failure or a skipped cask explains what to do next, so it must not be cut off.
+            row.set_subtitle_lines(0 if status == "failed" or manual else 1)
+            subtitle = format_message(detail)
+            if manual:
+                subtitle += "\n" + format_message(manual_action_note(manual))
+            row.set_subtitle(subtitle)
             indicator_state = (status, module.get("fraction"))
             if getattr(row, "indicator_state", None) != indicator_state:
                 if hasattr(row, "step_indicator"):
