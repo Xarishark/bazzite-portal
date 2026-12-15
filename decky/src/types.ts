@@ -18,6 +18,8 @@ export interface Snapshot {
   available?: boolean; running?: boolean; request_busy?: boolean; operation?: string;
   run?: string; result_viewed_run?: string; result?: string; stage?: string; progress_percent?: number | null;
   deployment?: string; deployment_known?: boolean; deployment_label?: string; error?: string;
+  /** UUPD would warn that the running image is over a month old. */
+  outdated?: boolean;
   modules?: Module[]; module_plan?: Module[];
   rollback_state?: string; rollback_error?: string;
   cancel_state?: string; cancel_available?: boolean; cancel_error?: string;

@@ -69,7 +69,9 @@ export function Updates({state, action, sending, visible, onUpdate, onBack, show
   const runningUpdate = updateRun && Boolean(snapshot?.running);
   const startingUpdate = sending || (state.request_pending && state.pending_action === "update");
   const blockedReason = !runningUpdate && !startingUpdate ? action.reason : "";
-  const notice = !runningUpdate && !startingUpdate ? feedback || blockedReason : "";
+  // UUPD's over-a-month warning; UUPD sends the notification itself.
+  const outdated = Boolean(snapshot?.outdated && !snapshot.running && !snapshot.deployment);
+  const notice = !runningUpdate && !startingUpdate ? feedback || blockedReason || (outdated ? m.outdated : "") : "";
   const [visibleRun, setVisibleRun] = useState("");
   const run = updateRun ? snapshot?.run || "" : "";
   const completed = Boolean(run && !runningUpdate && ["success", "failed", "skipped", "unknown"].includes(snapshot?.result || ""));

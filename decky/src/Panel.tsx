@@ -98,7 +98,9 @@ export function Panel() {
     <style>{styles}</style>
     {page === "main" ? <PanelSection><PanelSectionRow><UpdateButton label={m.update}
       busy={awaitingUpdate || Boolean(state.snapshot?.operation === "update" && state.snapshot.running) || (state.request_pending && state.pending_action === "update")}
-      onClick={() => setPage("updates")} /></PanelSectionRow></PanelSection> : null}
+      onClick={() => setPage("updates")} /></PanelSectionRow>
+      {connected && state.snapshot?.outdated && !state.snapshot.running && !state.snapshot.deployment
+        ? <PanelSectionRow><div className="portal-panel-status" role="status">{m.outdated}</div></PanelSectionRow> : null}</PanelSection> : null}
     {!connected ? <PanelSection title={m.app}>
       <PanelSectionRow><div className="portal-panel-status" role="status">{statusText}</div></PanelSectionRow>
       <PanelSectionRow><ButtonItem layout="below" onClick={() => {void reconnect().catch(() => setError(m.backendUnavailable));}}>{m.reconnect}</ButtonItem></PanelSectionRow>
