@@ -20,10 +20,16 @@ UUPD_MODULES = (
     ("distrobox", "Distrobox", C_("Rootful {distrobox} containers", distrobox="Distrobox")),
 )
 UUPD_MODULE_FIELDS = {
-    "system": {"disable", "rpm-ostree-binary", "bootc-binary", "skopeo-binary"},
+    "system": {"disable", "rpm-ostree-binary", "bootc-binary", "skopeo-binary",
+               "notify-staged", "notify-staged-interval-hours"},
     "brew": {"disable", "prefix", "repository", "cellar", "path"},
     "flatpak": {"disable", "binary-path"},
     "distrobox": {"disable", "binary-path"},
+}
+# Valid UUPD modules that the Portal does not show as steps. UUPD's firmware
+# check only notifies about fwupd updates; it never installs or fails a run.
+UUPD_HIDDEN_MODULE_FIELDS = {
+    "fwupd": {"disable", "binary-path"},
 }
 
 
@@ -123,8 +129,10 @@ def interpret(lines):
             text = data.get("output")
             message = text if isinstance(text, str) else str(data.get("msg", ""))
             module = data.get("module")
-            if module:
-                stage = str(module)
+            # Status text names only the Portal's update steps, never the
+            # firmware notification check or a module added later.
+            if isinstance(module, str) and module in {key for key, _, _ in UUPD_MODULES}:
+                stage = module
             # module_fail carries the module's stdout in "output"; match the event name.
             if data.get("msg") == "module_fail":
                 failures.append(str(module or N_("An update module failed")))
@@ -453,7 +461,10 @@ def update_event(line):
         }
     module_name = data.get("module")
     configuration = data.get("module_configuration")
-    if isinstance(configuration, dict) and isinstance(module_name, str) and module_name:
+    # Only the Portal's update steps get rows; UUPD's firmware notification
+    # check (and any module added later) stays in the log only.
+    if (isinstance(configuration, dict) and isinstance(module_name, str)
+            and module_name in {key for key, _, _ in UUPD_MODULES}):
         enabled = configuration.get("Enabled")
         if isinstance(enabled, bool):
             return {
@@ -537,8 +548,14 @@ def planned_modules(config_text=None):
             return []
 
     modules = data.get("modules", {})
-    if not isinstance(modules, dict) or set(modules) - {key for key, _, _ in UUPD_MODULES}:
+    if not isinstance(modules, dict) or set(modules) - {key for key, _, _ in UUPD_MODULES} - set(UUPD_HIDDEN_MODULE_FIELDS):
         return []
+    # UUPD rejects unknown keys anywhere, so a malformed hidden module still
+    # means the configuration cannot be trusted.
+    for key, fields in UUPD_HIDDEN_MODULE_FIELDS.items():
+        section = modules.get(key, {})
+        if not isinstance(section, dict) or set(section) - fields:
+            return []
 
     rows = []
     for key, name, detail in UUPD_MODULES:
