@@ -23,6 +23,7 @@ export const messages = {
   waiting: "Waiting to update", updated: "Updated", system: "Bazzite System",
   finished: "Finished · awaiting update result", skipped: "Skipped", statusUnknown: "Status unavailable",
   systemCurrent: "No system update is available.",
+  brewManual: "Some Brew apps need administrator rights and were skipped: {apps}. To update them, run in a terminal: brew upgrade --cask {command}",
   restartRequired: "New version ready on next restart",
   restart: "Restart", restartTitle: "Restart Bazzite?",
   restartBody: "All update steps have finished. Restart now to start the prepared Bazzite version. Save your work before continuing.",

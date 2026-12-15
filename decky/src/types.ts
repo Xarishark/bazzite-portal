@@ -11,6 +11,8 @@ export interface Module {
   id: string; name: string; status: string; detail?: string; error?: string;
   fraction?: number | null;
   source?: string;
+  /** Brew names UUPD skipped because they need sudo. */
+  manual?: string[];
 }
 export interface Snapshot {
   available?: boolean; running?: boolean; request_busy?: boolean; operation?: string;

@@ -1,10 +1,14 @@
 """Decky wire data: compact status and on-demand incremental logs."""
+import re
 from secrets import token_hex
 
 from .errors import step_error
 
 LOG_KEYS = ("logs", "rollback_logs", "cancel_logs", "channel_logs", "cache_logs")
 MODULE_FIELDS = {"id", "name", "status", "detail", "error", "fraction", "source"}
+# Brew names UUPD skipped for needing sudo; same bounds as the Portal model.
+MAX_MANUAL_PACKAGES = 32
+_BREW_NAME = re.compile(r"[a-zA-Z0-9_][a-zA-Z0-9_+@.-]{0,127}(?:/[a-zA-Z0-9_][a-zA-Z0-9_+@.-]{0,127}){0,2}")
 MANAGEMENT_FIELDS = {"known", "error", "summary", "cancel_target", "channel_status"}
 
 
@@ -13,6 +17,11 @@ def _module(module, steps):
     if steps and ("error" in module or module.get("status") == "failed"):
         # Same guidance as the desktop rows; raw UUPD output stays in the logs.
         compact["error"] = step_error(module)
+    manual = module.get("manual") if steps else None
+    if isinstance(manual, list):
+        names = [name for name in manual if isinstance(name, str) and _BREW_NAME.fullmatch(name)]
+        if names:
+            compact["manual"] = list(dict.fromkeys(names))[:MAX_MANUAL_PACKAGES]
     return compact
 
 
