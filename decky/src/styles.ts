@@ -33,6 +33,7 @@ export const styles = `
 .portal-step-content { min-width: 0; flex: 1; }
 .portal-panel-component strong { display: block; margin-bottom: 4px; line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .portal-step-detail { display: block; min-width: 0; max-width: 100%; line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; overflow-wrap: normal; }
+.portal-step-detail-wrap { white-space: normal; overflow-wrap: anywhere; }
 .portal-panel-activity { display: flex; align-items: center; gap: 8px; }
 .portal-panel-activity > svg { width: 20px; height: 20px; flex-shrink: 0; }
 .portal-logs-page { position: absolute; inset: 40px 0 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 24px; background: #1b2838; color: #fff; }

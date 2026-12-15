@@ -48,7 +48,9 @@ function ComponentProgress({step, deploymentReady}: {step: Module; deploymentRea
     </span>
     <div className="portal-step-content">
       <strong title={name}>{name}</strong>
-      <span className="portal-step-detail" role={step.error ? "alert" : undefined} title={subtitle}>{subtitle}</span>
+      {/* A failure explains what to do next, so it wraps instead of being cut off. */}
+      <span className={failed ? "portal-step-detail portal-step-detail-wrap" : "portal-step-detail"}
+        role={step.error ? "alert" : undefined} title={subtitle}>{subtitle}</span>
       {running && fraction !== null ? <ProgressBar nProgress={fraction * 100} /> : null}
     </div>
   </div>;

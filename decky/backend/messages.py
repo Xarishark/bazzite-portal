@@ -35,3 +35,16 @@ INSTALLER_CHANGED = "The bundled plugin changed. Refresh its status and try agai
 
 STEAM_FAILED = "Could not add Bazzite Portal to Steam. Open Logs for details."
 AUTO_UPDATES_UNAVAILABLE = "Could not read or change automatic update scheduling."
+
+# Failed update steps. These mirror the Portal's bazzite_portal/core/errors.py
+# wording so the panel and the desktop give the same guidance.
+STEP_FAILED = "Update failed. Open the update log for details."
+STEP_REPORTED_FAILURE = "This update module reported a failure."
+STEP_NO_SPACE = "Not enough free space. Free up space and try again. System updates need at least {minimum_free_space} free space on the installation drive."
+STEP_SIGNATURE = "The download's signature could not be verified. Try again later. If the problem continues, open Logs for details."
+STEP_CHECKSUM = "A downloaded file failed checksum verification. Try again later and check the operation log if the problem continues."
+STEP_LAYER_CONFLICT = "A package conflict is blocking this system change. Review your layered apps in System Management, then try again."
+STEP_SERVER_BUSY = "The download server is busy. Wait a little and try again."
+STEP_CONNECTION = "Could not connect to the download server. Check your connection and try again."
+STEP_REPOSITORY = "Could not download software repository information. Try again later. If this continues, check your repository settings or open Logs."
+STEP_PACKAGES_NOT_FOUND = "These layered apps are no longer available, so the system update cannot continue: {packages}. Remove them in System Management → Remove layered apps, then update again."

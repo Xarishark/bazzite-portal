@@ -1,9 +1,19 @@
 """Decky wire data: compact status and on-demand incremental logs."""
 from secrets import token_hex
 
+from .errors import step_error
+
 LOG_KEYS = ("logs", "rollback_logs", "cancel_logs", "channel_logs", "cache_logs")
 MODULE_FIELDS = {"id", "name", "status", "detail", "error", "fraction", "source"}
 MANAGEMENT_FIELDS = {"known", "error", "summary", "cancel_target", "channel_status"}
+
+
+def _module(module, steps):
+    compact = {name: value for name, value in module.items() if name in MODULE_FIELDS}
+    if steps and ("error" in module or module.get("status") == "failed"):
+        # Same guidance as the desktop rows; raw UUPD output stays in the logs.
+        compact["error"] = step_error(module)
+    return compact
 
 
 def compact_state(state):
@@ -15,8 +25,7 @@ def compact_state(state):
                     if key != "logs" and not key.endswith("_logs")}
         for key in ("modules", "module_plan"):
             if isinstance(snapshot.get(key), list):
-                snapshot[key] = [{name: value for name, value in module.items() if name in MODULE_FIELDS}
-                                 for module in snapshot[key] if isinstance(module, dict)]
+                snapshot[key] = [_module(module, key == "modules") for module in snapshot[key] if isinstance(module, dict)]
         if isinstance(snapshot.get("management"), dict):
             snapshot["management"] = {key: value for key, value in snapshot["management"].items()
                                       if key in MANAGEMENT_FIELDS}
