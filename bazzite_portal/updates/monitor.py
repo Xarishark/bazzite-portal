@@ -20,6 +20,7 @@ from bazzite_portal.updates.model import (
     planned_modules,
     module_steps,
     pending_deployment,
+    image_outdated,
     MAX_LOG_BYTES,
     MAX_LOG_LINES,
     MAX_MANUAL_PACKAGES,
@@ -1420,6 +1421,7 @@ class Monitor:
                 self.snapshot = Snapshot(available=any(u.startswith("uupd") for u, s in loaded), running=running, operation="rollback" if "rollback" in unit else "update", service=unit, run=shown_run, stage=shown_stage, result=result, logs=shown_lines, failures=failures, deployment=deployment, deployment_label=label, deployment_known=known, error=error, progress_percent=self._progress_percent, modules=modules, cancel_available=cancel["available"], cancel_unit=cancel["unit"], cancel_state=cancel["state"], cancel_error=cancel["error"], layer_available=layers["available"], layer_unit=layers["unit"], layer_state=layers["state"], layer_error=layers["error"], cache_available=bool(cache["available"] and cache_target.get("available") and not maintenance_busy), cache_unit=cache["unit"], cache_state=cache["state"], cache_error=cache["error"], cache_token=cache_target.get("token", ""), cache_reason=cache_reason, cache_identity=cache_target.get("identity", ""), cache_image_count=len(cache_target.get("refs", [])), management=management)
                 snapshot = self.snapshot
                 snapshot.module_plan = plan
+                snapshot.outdated = image_outdated(deployment_data) if status_available else False
                 snapshot.cancel_invocation = cancel.get("invocation", "")
                 snapshot.cancel_logs = cancel_output["logs"]
                 snapshot.cancel_log_error = cancel_output["error"]

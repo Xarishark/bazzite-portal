@@ -1,6 +1,6 @@
 """Pure state interpretation shared by the monitor, UI and tests."""
 from dataclasses import asdict, dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import json
 import re
 
@@ -51,6 +51,8 @@ class Snapshot:
     deployment: str = ""
     deployment_label: str = ""
     deployment_known: bool = False
+    # UUPD would warn that the running image is over a month old.
+    outdated: bool = False
     error: str = ""
     # UUPD's `overall` field is run-wide. Module fractions are separate and are
     # populated only when UUPD reports supported per-module progress.
@@ -599,6 +601,48 @@ def planned_modules(config_text=None):
             "source": "config",
         })
     return rows
+
+
+OUTDATED_MESSAGE = N_("There hasn't been an update in over a month. Update now to get the latest fixes.")
+
+
+def _one_month_before(now):
+    """Go's time.AddDate(0, -1, 0): same day a month earlier, overflow rolls forward."""
+    year, month = (now.year, now.month - 1) if now.month > 1 else (now.year - 1, 12)
+    return datetime(year, month, 1, now.hour, now.minute, now.second, now.microsecond,
+                    tzinfo=now.tzinfo) + timedelta(days=now.day - 1)
+
+
+def image_outdated(data, now=None):
+    """UUPD's warning rule: the booted image is over a month old.
+
+    Mirrors uupd 1.5.10 drv/rpmostree Outdated() (booted deployment timestamp)
+    and drv/system Outdated() (bootc booted image timestamp).
+    """
+    timestamp = None
+    deployments = data.get("deployments") if isinstance(data, dict) else None
+    if isinstance(deployments, list):
+        booted = next((item for item in deployments if isinstance(item, dict) and item.get("booted") is True), None)
+        value = booted.get("timestamp") if booted else None
+        if type(value) is int and 0 < value < 2**40:
+            timestamp = datetime.fromtimestamp(value, timezone.utc)
+    elif isinstance(data, dict) and isinstance(data.get("status"), dict):
+        booted = data["status"].get("booted")
+        image = booted.get("image") if isinstance(booted, dict) else None
+        value = image.get("timestamp") if isinstance(image, dict) else None
+        if isinstance(value, str) and len(value) <= 64:
+            # RFC 3339 with up to nanoseconds; Python keeps microseconds.
+            value = re.sub(r"(\.[0-9]{6})[0-9]+", r"\1", value.replace("Z", "+00:00"))
+            try:
+                timestamp = datetime.fromisoformat(value)
+            except ValueError:
+                timestamp = None
+            if timestamp is not None and timestamp.tzinfo is None:
+                timestamp = None
+    if timestamp is None:
+        return False  # Like UUPD, unknown age never warns.
+    now = now or datetime.now(timezone.utc)
+    return timestamp < _one_month_before(now.astimezone(timezone.utc))
 
 
 def manual_packages(module):

@@ -35,7 +35,7 @@ from bazzite_portal.core.i18n import C_, N_, _, channel_name, format_message
 from bazzite_portal.core.errors import error_text, public_error
 from bazzite_portal.input.prompts import set_prompt_visible
 from bazzite_portal.ui import system_info as system_presentation
-from bazzite_portal.updates.model import Snapshot, manual_action_note, manual_packages
+from bazzite_portal.updates.model import OUTDATED_MESSAGE, Snapshot, manual_action_note, manual_packages
 from bazzite_portal.updates.release_notes import fetch_release_notes
 
 NOTIFICATION_THEMES_ENABLED = True
@@ -2511,6 +2511,12 @@ class Window(Adw.ApplicationWindow, SystemManagementUI):
             detail = (detail + " · " if detail else "") + status_error
         if maintenance_busy and not state.running:
             detail = N_('Another system operation is running. Wait for it to finish.')
+        # UUPD's over-a-month warning, shown in the app only: UUPD sends the
+        # notification itself. A prepared update or any activity takes precedence.
+        outdated = bool(getattr(state, "outdated", False) and not state.running and not state.deployment
+                        and not active_operations)
+        if outdated and not detail:
+            detail = OUTDATED_MESSAGE
         self.home_status.set_title(format_message(text))
         self.home_status.set_subtitle(format_message(format_message(detail) if detail else _("Update your system and installed apps.")))
         errors = []
@@ -2519,8 +2525,9 @@ class Window(Adw.ApplicationWindow, SystemManagementUI):
         self.update_transaction_notice.set_text(format_message(
             N_('Another system operation is running. Wait for it to finish.') if maintenance_busy
             else C_('An {rpm_ostree} transaction is active. Wait for it to finish before updating or restarting.', rpm_ostree='RPM-OSTree') if transaction_active
-            else state.stage if skipped_notice else ""))
-        self.update_transaction_notice.set_visible((transaction_active or maintenance_busy or skipped_notice) and not state.running)
+            else state.stage if skipped_notice
+            else OUTDATED_MESSAGE if outdated else ""))
+        self.update_transaction_notice.set_visible((transaction_active or maintenance_busy or skipped_notice or outdated) and not state.running)
         if status_error and state.result != "failed":
             errors.append(status_error)
         if state.deployment and not state.deployment_known:
