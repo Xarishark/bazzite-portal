@@ -1,6 +1,6 @@
 """Pure state interpretation shared by the monitor, UI and tests."""
 from dataclasses import asdict, dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import json
 import re
 
@@ -12,7 +12,14 @@ MAX_LOG_LINES = 1500
 MAX_LOG_BYTES = 256 * 1024
 MAX_MODULE_STEPS = 64
 MAX_PACKAGE_ITEMS = 1024
+MAX_MANUAL_PACKAGES = 32
+# Brew formula/cask names, optionally tap-qualified (user/tap/name).
+_BREW_NAME = re.compile(r"[a-zA-Z0-9_][a-zA-Z0-9_+@.-]{0,127}(?:/[a-zA-Z0-9_][a-zA-Z0-9_+@.-]{0,127}){0,2}")
 METERED_SKIP_REASON = N_("Updates skipped because the network connection is metered.")
+# UUPD holds /run/uupd.lock for a whole run; a second run logs this and exits 0.
+UPDATE_BUSY_RECORD = "An update is already in progress. Please wait for it to complete."
+UPDATE_BUSY_REASON = N_("Another update was already running outside Bazzite Portal, so nothing was updated. Update again after it finishes.")
+UPDATE_BUSY_STEP = N_("Another update was already running.")
 UUPD_MODULES = (
     ("system", N_("System"), N_("Operating system")),
     ("brew", "Brew", N_("CLI Apps")),
@@ -20,10 +27,16 @@ UUPD_MODULES = (
     ("distrobox", "Distrobox", C_("Rootful {distrobox} containers", distrobox="Distrobox")),
 )
 UUPD_MODULE_FIELDS = {
-    "system": {"disable", "rpm-ostree-binary", "bootc-binary", "skopeo-binary"},
+    "system": {"disable", "rpm-ostree-binary", "bootc-binary", "skopeo-binary",
+               "notify-staged", "notify-staged-interval-hours"},
     "brew": {"disable", "prefix", "repository", "cellar", "path"},
     "flatpak": {"disable", "binary-path"},
     "distrobox": {"disable", "binary-path"},
+}
+# Valid UUPD modules that the Portal does not show as steps. UUPD's firmware
+# check only notifies about fwupd updates; it never installs or fails a run.
+UUPD_HIDDEN_MODULE_FIELDS = {
+    "fwupd": {"disable", "binary-path"},
 }
 
 
@@ -42,6 +55,8 @@ class Snapshot:
     deployment: str = ""
     deployment_label: str = ""
     deployment_known: bool = False
+    # UUPD would warn that the running image is over a month old.
+    outdated: bool = False
     error: str = ""
     # UUPD's `overall` field is run-wide. Module fractions are separate and are
     # populated only when UUPD reports supported per-module progress.
@@ -123,8 +138,10 @@ def interpret(lines):
             text = data.get("output")
             message = text if isinstance(text, str) else str(data.get("msg", ""))
             module = data.get("module")
-            if module:
-                stage = str(module)
+            # Status text names only the Portal's update steps, never the
+            # firmware notification check or a module added later.
+            if isinstance(module, str) and module in {key for key, _, _ in UUPD_MODULES}:
+                stage = module
             # module_fail carries the module's stdout in "output"; match the event name.
             if data.get("msg") == "module_fail":
                 failures.append(str(module or N_("An update module failed")))
@@ -442,6 +459,14 @@ def update_event(line):
     msg = data.get("msg")
     if msg == "Skipping updates, network is metered" and data.get("module") is None:
         return {"kind": "skipped", "detail": METERED_SKIP_REASON}
+    if msg == UPDATE_BUSY_RECORD and data.get("module") is None:
+        # UUPD takes the lock before anything else, so this run updated nothing.
+        return {"kind": "skipped", "detail": UPDATE_BUSY_REASON, "busy": True}
+    if msg == "Hardware checks failed" and data.get("module") is None:
+        # UUPD's automatic run checks hardware first and exits with an error when
+        # a check fails, but nothing was attempted; systemd and the timer retry.
+        # The detail is UUPD's own English reason, kept for the Portal log only.
+        return {"kind": "skipped", "detail": _event_error(data.get("error")) or msg, "postponed": True}
     if msg in ("Error occurred starting external command", "Error occurred while waiting for external command"):
         module = data.get("module")
         if not isinstance(module, str) or module not in {key for key, _, _ in UUPD_MODULES}:
@@ -452,8 +477,20 @@ def update_event(line):
             "error": _event_error(data.get("error")) or msg,
         }
     module_name = data.get("module")
+    # UUPD runs Brew without sudo, so casks needing it are skipped and listed:
+    # by the Brew driver ("casks") and again in the run summary ("packages").
+    manual = (data.get("casks") if module_name == "brew" else
+              data.get("packages") if msg == "Some updates need manual action" and module_name is None else None)
+    if isinstance(manual, list):
+        names = [name for name in manual if isinstance(name, str) and _BREW_NAME.fullmatch(name)]
+        if names:
+            return {"kind": "manual_action", "id": "brew", "packages": list(dict.fromkeys(names))[:MAX_MANUAL_PACKAGES]}
+        return None
     configuration = data.get("module_configuration")
-    if isinstance(configuration, dict) and isinstance(module_name, str) and module_name:
+    # Only the Portal's update steps get rows; UUPD's firmware notification
+    # check (and any module added later) stays in the log only.
+    if (isinstance(configuration, dict) and isinstance(module_name, str)
+            and module_name in {key for key, _, _ in UUPD_MODULES}):
         enabled = configuration.get("Enabled")
         if isinstance(enabled, bool):
             return {
@@ -537,8 +574,14 @@ def planned_modules(config_text=None):
             return []
 
     modules = data.get("modules", {})
-    if not isinstance(modules, dict) or set(modules) - {key for key, _, _ in UUPD_MODULES}:
+    if not isinstance(modules, dict) or set(modules) - {key for key, _, _ in UUPD_MODULES} - set(UUPD_HIDDEN_MODULE_FIELDS):
         return []
+    # UUPD rejects unknown keys anywhere, so a malformed hidden module still
+    # means the configuration cannot be trusted.
+    for key, fields in UUPD_HIDDEN_MODULE_FIELDS.items():
+        section = modules.get(key, {})
+        if not isinstance(section, dict) or set(section) - fields:
+            return []
 
     rows = []
     for key, name, detail in UUPD_MODULES:
@@ -567,7 +610,64 @@ def planned_modules(config_text=None):
     return rows
 
 
-def module_steps(plan, observed, result):
+OUTDATED_MESSAGE = N_("There hasn't been an update in over a month. Update now to get the latest fixes.")
+
+
+def _one_month_before(now):
+    """Go's time.AddDate(0, -1, 0): same day a month earlier, overflow rolls forward."""
+    year, month = (now.year, now.month - 1) if now.month > 1 else (now.year - 1, 12)
+    return datetime(year, month, 1, now.hour, now.minute, now.second, now.microsecond,
+                    tzinfo=now.tzinfo) + timedelta(days=now.day - 1)
+
+
+def image_outdated(data, now=None):
+    """UUPD's warning rule: the booted image is over a month old.
+
+    Mirrors uupd 1.5.10 drv/rpmostree Outdated() (booted deployment timestamp)
+    and drv/system Outdated() (bootc booted image timestamp).
+    """
+    timestamp = None
+    deployments = data.get("deployments") if isinstance(data, dict) else None
+    if isinstance(deployments, list):
+        booted = next((item for item in deployments if isinstance(item, dict) and item.get("booted") is True), None)
+        value = booted.get("timestamp") if booted else None
+        if type(value) is int and 0 < value < 2**40:
+            timestamp = datetime.fromtimestamp(value, timezone.utc)
+    elif isinstance(data, dict) and isinstance(data.get("status"), dict):
+        booted = data["status"].get("booted")
+        image = booted.get("image") if isinstance(booted, dict) else None
+        value = image.get("timestamp") if isinstance(image, dict) else None
+        if isinstance(value, str) and len(value) <= 64:
+            # RFC 3339 with up to nanoseconds; Python keeps microseconds.
+            value = re.sub(r"(\.[0-9]{6})[0-9]+", r"\1", value.replace("Z", "+00:00"))
+            try:
+                timestamp = datetime.fromisoformat(value)
+            except ValueError:
+                timestamp = None
+            if timestamp is not None and timestamp.tzinfo is None:
+                timestamp = None
+    if timestamp is None:
+        return False  # Like UUPD, unknown age never warns.
+    now = now or datetime.now(timezone.utc)
+    return timestamp < _one_month_before(now.astimezone(timezone.utc))
+
+
+def manual_packages(module):
+    """Validated Brew names that UUPD skipped because they need sudo."""
+    names = module.get("manual") if isinstance(module, dict) else None
+    if not isinstance(names, list):
+        return []
+    valid = [name for name in names if isinstance(name, str) and _BREW_NAME.fullmatch(name)]
+    return list(dict.fromkeys(valid))[:MAX_MANUAL_PACKAGES]
+
+
+def manual_action_note(names):
+    """English note for skipped casks; the command is the one UUPD suggests."""
+    return C_("Some Brew apps need administrator rights and were skipped: {apps}. To update them, run in a terminal: brew upgrade --cask {command}",
+              apps=", ".join(names), command=" ".join(names))
+
+
+def module_steps(plan, observed, result, skip_detail=METERED_SKIP_REASON):
     """Keep configured steps in place without inventing missing run results."""
     remaining = {row["id"]: dict(row) for row in observed}
     rows = []
@@ -576,7 +676,7 @@ def module_steps(plan, observed, result):
         if row is None:
             row = dict(planned)
             if result == "skipped" and row["status"] == "pending":
-                row.update(status="skipped", detail=METERED_SKIP_REASON, source="journal")
+                row.update(status="skipped", detail=skip_detail, source="journal")
             elif result in ("success", "failed", "unknown") and row["status"] == "pending":
                 row["status"] = "unknown"
                 row["detail"] = C_('{uupd} has not reported a result for this step.', uupd='UUPD')

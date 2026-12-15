@@ -1,9 +1,28 @@
 """Decky wire data: compact status and on-demand incremental logs."""
+import re
 from secrets import token_hex
+
+from .errors import step_error
 
 LOG_KEYS = ("logs", "rollback_logs", "cancel_logs", "channel_logs", "cache_logs")
 MODULE_FIELDS = {"id", "name", "status", "detail", "error", "fraction", "source"}
+# Brew names UUPD skipped for needing sudo; same bounds as the Portal model.
+MAX_MANUAL_PACKAGES = 32
+_BREW_NAME = re.compile(r"[a-zA-Z0-9_][a-zA-Z0-9_+@.-]{0,127}(?:/[a-zA-Z0-9_][a-zA-Z0-9_+@.-]{0,127}){0,2}")
 MANAGEMENT_FIELDS = {"known", "error", "summary", "cancel_target", "channel_status"}
+
+
+def _module(module, steps):
+    compact = {name: value for name, value in module.items() if name in MODULE_FIELDS}
+    if steps and ("error" in module or module.get("status") == "failed"):
+        # Same guidance as the desktop rows; raw UUPD output stays in the logs.
+        compact["error"] = step_error(module)
+    manual = module.get("manual") if steps else None
+    if isinstance(manual, list):
+        names = [name for name in manual if isinstance(name, str) and _BREW_NAME.fullmatch(name)]
+        if names:
+            compact["manual"] = list(dict.fromkeys(names))[:MAX_MANUAL_PACKAGES]
+    return compact
 
 
 def compact_state(state):
@@ -15,8 +34,7 @@ def compact_state(state):
                     if key != "logs" and not key.endswith("_logs")}
         for key in ("modules", "module_plan"):
             if isinstance(snapshot.get(key), list):
-                snapshot[key] = [{name: value for name, value in module.items() if name in MODULE_FIELDS}
-                                 for module in snapshot[key] if isinstance(module, dict)]
+                snapshot[key] = [_module(module, key == "modules") for module in snapshot[key] if isinstance(module, dict)]
         if isinstance(snapshot.get("management"), dict):
             snapshot["management"] = {key: value for key, value in snapshot["management"].items()
                                       if key in MANAGEMENT_FIELDS}

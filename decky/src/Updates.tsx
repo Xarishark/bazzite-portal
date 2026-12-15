@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { DialogButton, Focusable, PanelSection, PanelSectionRow, ProgressBar } from "@decky/ui";
 import { Action, Module, State } from "./types";
 import { bootedIdentity } from "./actions";
-import { messages as m } from "./messages";
+import { format, messages as m } from "./messages";
 import { RELEASE_NOTES_ROUTE } from "./release-notes/ReleaseNotes";
 import { LOGS_ROUTE } from "./Logs";
 import { Throbber } from "./Throbber";
@@ -40,6 +40,8 @@ function ComponentProgress({step, deploymentReady}: {step: Module; deploymentRea
     : noSystemUpdate ? m.systemCurrent : step.detail
       || (step.status === "failed" ? m.failed : step.status === "skipped" ? m.skipped : m.statusUnknown);
   const subtitle = step.error || detail;
+  // Casks UUPD skipped for needing sudo; same note as the desktop row.
+  const manual = (step.status === "success" || failed) && Array.isArray(step.manual) ? step.manual : [];
   return <div className="portal-panel-component">
     <span className="portal-step-indicator">
       {running ? <Throbber /> : icon ? <span role="img" aria-label={success ? m.completed : failed ? m.failed : m.finished}
@@ -48,7 +50,11 @@ function ComponentProgress({step, deploymentReady}: {step: Module; deploymentRea
     </span>
     <div className="portal-step-content">
       <strong title={name}>{name}</strong>
-      <span className="portal-step-detail" role={step.error ? "alert" : undefined} title={subtitle}>{subtitle}</span>
+      {/* A failure explains what to do next, so it wraps instead of being cut off. */}
+      <span className={failed ? "portal-step-detail portal-step-detail-wrap" : "portal-step-detail"}
+        role={step.error ? "alert" : undefined} title={subtitle}>{subtitle}</span>
+      {manual.length ? <span className="portal-step-detail portal-step-detail-wrap">
+        {format(m.brewManual, {apps: manual.join(", "), command: manual.join(" ")})}</span> : null}
       {running && fraction !== null ? <ProgressBar nProgress={fraction * 100} /> : null}
     </div>
   </div>;
@@ -63,7 +69,9 @@ export function Updates({state, action, sending, visible, onUpdate, onBack, show
   const runningUpdate = updateRun && Boolean(snapshot?.running);
   const startingUpdate = sending || (state.request_pending && state.pending_action === "update");
   const blockedReason = !runningUpdate && !startingUpdate ? action.reason : "";
-  const notice = !runningUpdate && !startingUpdate ? feedback || blockedReason : "";
+  // UUPD's over-a-month warning; UUPD sends the notification itself.
+  const outdated = Boolean(snapshot?.outdated && !snapshot.running && !snapshot.deployment);
+  const notice = !runningUpdate && !startingUpdate ? feedback || blockedReason || (outdated ? m.outdated : "") : "";
   const [visibleRun, setVisibleRun] = useState("");
   const run = updateRun ? snapshot?.run || "" : "";
   const completed = Boolean(run && !runningUpdate && ["success", "failed", "skipped", "unknown"].includes(snapshot?.result || ""));
