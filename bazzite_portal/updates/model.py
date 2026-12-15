@@ -16,6 +16,10 @@ MAX_MANUAL_PACKAGES = 32
 # Brew formula/cask names, optionally tap-qualified (user/tap/name).
 _BREW_NAME = re.compile(r"[a-zA-Z0-9_][a-zA-Z0-9_+@.-]{0,127}(?:/[a-zA-Z0-9_][a-zA-Z0-9_+@.-]{0,127}){0,2}")
 METERED_SKIP_REASON = N_("Updates skipped because the network connection is metered.")
+# UUPD holds /run/uupd.lock for a whole run; a second run logs this and exits 0.
+UPDATE_BUSY_RECORD = "An update is already in progress. Please wait for it to complete."
+UPDATE_BUSY_REASON = N_("Another update was already running outside Bazzite Portal, so nothing was updated. Update again after it finishes.")
+UPDATE_BUSY_STEP = N_("Another update was already running.")
 UUPD_MODULES = (
     ("system", N_("System"), N_("Operating system")),
     ("brew", "Brew", N_("CLI Apps")),
@@ -455,6 +459,9 @@ def update_event(line):
     msg = data.get("msg")
     if msg == "Skipping updates, network is metered" and data.get("module") is None:
         return {"kind": "skipped", "detail": METERED_SKIP_REASON}
+    if msg == UPDATE_BUSY_RECORD and data.get("module") is None:
+        # UUPD takes the lock before anything else, so this run updated nothing.
+        return {"kind": "skipped", "detail": UPDATE_BUSY_REASON, "busy": True}
     if msg == "Hardware checks failed" and data.get("module") is None:
         # UUPD's automatic run checks hardware first and exits with an error when
         # a check fails, but nothing was attempted; systemd and the timer retry.
@@ -660,7 +667,7 @@ def manual_action_note(names):
               apps=", ".join(names), command=" ".join(names))
 
 
-def module_steps(plan, observed, result):
+def module_steps(plan, observed, result, skip_detail=METERED_SKIP_REASON):
     """Keep configured steps in place without inventing missing run results."""
     remaining = {row["id"]: dict(row) for row in observed}
     rows = []
@@ -669,7 +676,7 @@ def module_steps(plan, observed, result):
         if row is None:
             row = dict(planned)
             if result == "skipped" and row["status"] == "pending":
-                row.update(status="skipped", detail=METERED_SKIP_REASON, source="journal")
+                row.update(status="skipped", detail=skip_detail, source="journal")
             elif result in ("success", "failed", "unknown") and row["status"] == "pending":
                 row["status"] = "unknown"
                 row["detail"] = C_('{uupd} has not reported a result for this step.', uupd='UUPD')

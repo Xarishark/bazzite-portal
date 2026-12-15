@@ -12,6 +12,8 @@ from bazzite_portal.updates.model import (
     SERVICES,
     UUPD_MODULES,
     METERED_SKIP_REASON,
+    UPDATE_BUSY_REASON,
+    UPDATE_BUSY_STEP,
     Snapshot,
     interpret,
     update_event,
@@ -1239,7 +1241,11 @@ class Monitor:
             plan = configured_module_plan() if any(u.startswith("uupd") for u, _ in loaded) else []
             active = [(u, s) for u, s in loaded if update_unit_running(s)]
             candidates = active or [(u, s) for u, s in loaded if s.get("InvocationID")]
-            selected = max(candidates, key=lambda pair: int(pair[1].get("InactiveExitTimestampMonotonic", "0") or "0")) if candidates else ("", {})
+            started = lambda pair: int(pair[1].get("InactiveExitTimestampMonotonic", "0") or "0")
+            # Of two running UUPD units the first holds UUPD's lock; the later
+            # one only waits for it, logs that an update is in progress and exits.
+            selected = (min(active, key=started) if active else
+                        max(candidates, key=started) if candidates else ("", {}))
             if not active and self._journal_historical and self._journal_run:
                 # A retained systemd InvocationID may belong to an older unit
                 # run. Keep the journal-selected newer invocation until the
@@ -1378,15 +1384,21 @@ class Monitor:
                 self._finish_module_steps(result)
                 if self._journal_failed:
                     error = (error + "\n" + self._journal_failed).strip()
-                modules = module_steps(plan, self._modules.values(), result if run else "idle")
+                busy = result == "skipped" and self._stage == UPDATE_BUSY_REASON
+                modules = module_steps(plan, self._modules.values(), result if run else "idle",
+                                       UPDATE_BUSY_STEP if busy else METERED_SKIP_REASON)
                 shown_run, shown_stage, shown_lines = run, self._stage, list(self._lines)
-                if result == "skipped" and self._skip_postponed:
+                if result == "skipped" and (self._skip_postponed or busy and unit == "uupd.service"):
                     # Nothing was attempted and nothing needs the user, so keep
                     # the idle view (no result, badge or notification) and only
-                    # record the reason in the Portal log.
+                    # record the reason in the Portal log. An automatic run that
+                    # found another update running is not the user's to retry.
                     if run != self._postponed_logged_run:
                         self._postponed_logged_run = run
-                        log.info("UUPD hardware check postponed the automatic update (%s): %s", run, self._skip_reason)
+                        if busy:
+                            log.info("UUPD skipped the automatic update (%s): another update was already running", run)
+                        else:
+                            log.info("UUPD hardware check postponed the automatic update (%s): %s", run, self._skip_reason)
                     shown_run, shown_stage, shown_lines, result = "", "", [], "unknown"
                     modules = module_steps(plan, (), "idle")
                 maintenance_busy = running or any(
@@ -1850,7 +1862,7 @@ class Monitor:
                 if postponed:
                     self._skip_postponed, self._skip_reason = True, reason
                 else:
-                    self._stage = METERED_SKIP_REASON
+                    self._stage = evidence.get("skip_stage") or METERED_SKIP_REASON
         self._final_module_evidence = None
 
     def _finish_journal(self, run):
@@ -1872,6 +1884,7 @@ class Monitor:
                 "unmapped_failure": self._unmapped_module_failure,
                 "terminal": self._uupd_terminal,
                 "postponed": (self._skip_postponed, self._skip_reason) if self._uupd_terminal == "skipped" else (False, ""),
+                "skip_stage": self._stage if self._uupd_terminal == "skipped" else "",
             }
             follower = self._journal
             self._journal = None
@@ -1917,7 +1930,9 @@ def start_operation(operation):
         raise RuntimeError(N_("Download-cache cleanup is running. Wait for it to finish."))
     if _channel_service_is_running() or _image_switch_service_is_running() or _delete_service_is_running():
         raise RuntimeError(N_("Another deployment-management operation is running. Wait for it to finish."))
-    active = [unit for unit in SERVICES if service_state(unit).get("ActiveState") in UPDATE_ACTIVE_STATES]
+    # A unit waiting for its Restart= retry runs nothing, so start the manual
+    # update. If the retry starts meanwhile, it finds UUPD's lock and exits.
+    active = [unit for unit in SERVICES if update_unit_running(service_state(unit))]
     if active:
         if operation == "update" and any(unit.startswith("uupd") for unit in active):
             return "Attached to the running update."
