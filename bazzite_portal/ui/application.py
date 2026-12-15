@@ -2162,6 +2162,8 @@ class Window(Adw.ApplicationWindow, SystemManagementUI):
                 row.controller_exclude_focus = True
                 self.update_steps_box.append(row)
             row.set_title(format_message(name))
+            # A failure explains what to do next, so it must not be cut off.
+            row.set_subtitle_lines(0 if status == "failed" else 1)
             row.set_subtitle(format_message(detail))
             indicator_state = (status, module.get("fraction"))
             if getattr(row, "indicator_state", None) != indicator_state:

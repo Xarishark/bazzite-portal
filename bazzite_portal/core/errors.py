@@ -54,6 +54,11 @@ _SIGNATURE_FAILURE = re.compile(
     r"\b(?:Can't check signature: public key not found|BAD signature|Key revoked|Expired signature)\b",
     re.IGNORECASE,
 )
+# rpm-ostree lists requested layered packages that no enabled repository
+# provides, e.g. "error: Packages not found: coolercontrol, foo".
+_PACKAGE_NAME = r"[\w.+:@~/()-]{1,128}"
+_PACKAGES_NOT_FOUND = re.compile(rf"\bPackages not found: ({_PACKAGE_NAME}(?:, {_PACKAGE_NAME})*)")
+_MAX_LISTED_PACKAGES = 5
 
 
 def _error_category(detail, logs):
@@ -76,6 +81,13 @@ def _error_category(detail, logs):
         return _("Could not connect to the download server. Check your connection and try again.")
     if _REPOSITORY_METADATA_UNAVAILABLE.search(joined):
         return _("Could not download software repository information. Try again later. If this continues, check your repository settings or open Logs.")
+    # Last, so a network or repository failure that hid the packages wins.
+    missing = _PACKAGES_NOT_FOUND.search(joined)
+    if missing:
+        names = list(dict.fromkeys(missing[1].split(", ")))
+        listed = ", ".join(names[:_MAX_LISTED_PACKAGES]) + (", …" if len(names) > _MAX_LISTED_PACKAGES else "")
+        return C_("These layered apps are no longer available, so the system update cannot continue: {packages}. Remove them in System Management → Remove layered apps, then update again.",
+                  packages=listed)
     return None
 
 
