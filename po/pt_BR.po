@@ -4,9 +4,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Bazzite Portal / App\n"
-"Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/bazzite-portal/app/"
-"\n"
-"POT-Creation-Date: 2026-11-11 11:31+0100\n"
+"Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/bazzite-portal/"
+"app/\n"
+"POT-Creation-Date: 2026-12-15 21:05+0100\n"
 "PO-Revision-Date: 2026-12-15 05:19+0000\n"
 "Last-Translator: Crono <epochvoyager@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
@@ -38,7 +38,7 @@ msgstr "Rotacionando (Monocromático)"
 msgid "Bouncing Mono"
 msgstr "Saltando (Monocromático)"
 
-#: bazzite_portal/core/errors.py:65
+#: bazzite_portal/core/errors.py:70
 #, python-brace-format
 msgid ""
 "Not enough free space. Free up space and try again. System updates need at "
@@ -48,7 +48,7 @@ msgstr ""
 "sistema precisam de pelo menos {minimum_free_space} livres em seu "
 "dispositivo."
 
-#: bazzite_portal/core/errors.py:68
+#: bazzite_portal/core/errors.py:73
 msgid ""
 "The download's signature could not be verified. Try again later. If the "
 "problem continues, open Logs for details."
@@ -56,7 +56,7 @@ msgstr ""
 "Não foi possível autenticar a assinatura do download. Tente novamente mais "
 "tarde. Se o problema persistir, verifique seus registros do sistema."
 
-#: bazzite_portal/core/errors.py:70
+#: bazzite_portal/core/errors.py:75
 msgid ""
 "A downloaded file failed checksum verification. Try again later and check "
 "the operation log if the problem continues."
@@ -64,7 +64,7 @@ msgstr ""
 "Um arquivo baixado falhou na verificação de integridade. Tente novamente "
 "mais tarde; e se o problema persistir, verifique os registros do processo."
 
-#: bazzite_portal/core/errors.py:72
+#: bazzite_portal/core/errors.py:77
 msgid ""
 "A package conflict is blocking this system change. Review your layered apps "
 "in System Management, then try again."
@@ -72,13 +72,13 @@ msgstr ""
 "Um conflito de pacotes impossibilita esta transação. Verifique seus pacotes "
 "sobrepostos na Administração do Sistema, e tente novamente."
 
-#: bazzite_portal/core/errors.py:74
+#: bazzite_portal/core/errors.py:79
 msgid "The download server is busy. Wait a little and try again."
 msgstr ""
 "O servidor de download está ocupado. Aguarde alguns momentos e tente "
 "novamente."
 
-#: bazzite_portal/core/errors.py:76
+#: bazzite_portal/core/errors.py:81
 msgid ""
 "Could not connect to the download server. Check your connection and try "
 "again."
@@ -86,7 +86,7 @@ msgstr ""
 "Não foi possível se conectar ao servidor de download. Verifique sua conexão "
 "e tente novamente."
 
-#: bazzite_portal/core/errors.py:78
+#: bazzite_portal/core/errors.py:83
 msgid ""
 "Could not download software repository information. Try again later. If this "
 "continues, check your repository settings or open Logs."
@@ -95,18 +95,26 @@ msgstr ""
 "tarde. Se o problema persistir, verifique a configuração do repositório, ou "
 "verifique seus registros do sistema."
 
-#: bazzite_portal/core/errors.py:121 bazzite_portal/ui/application.py:2230
-#: bazzite_portal/ui/application.py:2233 bazzite_portal/ui/application.py:2506
-#: bazzite_portal/ui/application.py:2513 bazzite_portal/updates/monitor.py:1868
+#: bazzite_portal/core/errors.py:89
+#, python-brace-format
+msgid ""
+"These layered apps are no longer available, so the system update cannot "
+"continue: {packages}. Remove them in System Management → Remove layered "
+"apps, then update again."
+msgstr ""
+
+#: bazzite_portal/core/errors.py:133 bazzite_portal/ui/application.py:2237
+#: bazzite_portal/ui/application.py:2240 bazzite_portal/ui/application.py:2513
+#: bazzite_portal/ui/application.py:2526 bazzite_portal/updates/monitor.py:1939
 msgid "Another system operation is running. Wait for it to finish."
 msgstr "Outra transação já está em andamento. Aguarde sua conclusão."
 
-#: bazzite_portal/core/errors.py:123
+#: bazzite_portal/core/errors.py:135
 msgid "Authorization was not granted. Try again or cancel."
 msgstr ""
 "Não foram obtidas as permissões necessárias. Cancele ou tente novamente."
 
-#: bazzite_portal/core/errors.py:127 bazzite_portal/ui/application.py:2502
+#: bazzite_portal/core/errors.py:139 bazzite_portal/ui/application.py:2509
 #: bazzite_portal/ui/maintenance.py:230 bazzite_portal/ui/maintenance.py:1093
 #: bazzite_portal/ui/maintenance.py:1103 bazzite_portal/ui/maintenance.py:1147
 #: bazzite_portal/ui/maintenance.py:1155 bazzite_portal/ui/maintenance.py:1157
@@ -117,9 +125,9 @@ msgstr ""
 "Detalhes indisponíveis. Verifique seus registros do sistema para mais "
 "informações."
 
-#: bazzite_portal/core/i18n.py:104 bazzite_portal/updates/model.py:312
-#: bazzite_portal/updates/model.py:328 bazzite_portal/updates/model.py:364
-#: bazzite_portal/updates/model.py:408
+#: bazzite_portal/core/i18n.py:104 bazzite_portal/updates/model.py:329
+#: bazzite_portal/updates/model.py:345 bazzite_portal/updates/model.py:381
+#: bazzite_portal/updates/model.py:425
 #, python-brace-format
 msgid "{current} of {total}"
 msgstr "{current} de {total}"
@@ -312,8 +320,8 @@ msgstr "Implantações do sistema fixadas não podem ser excluídas."
 
 #: bazzite_portal/maintenance/delete_deployments.py:100
 #: bazzite_portal/maintenance/deployments.py:12
-#: bazzite_portal/ui/application.py:210 bazzite_portal/ui/application.py:2318
-#: bazzite_portal/ui/application.py:2319 bazzite_portal/ui/maintenance.py:23
+#: bazzite_portal/ui/application.py:210 bazzite_portal/ui/application.py:2325
+#: bazzite_portal/ui/application.py:2326 bazzite_portal/ui/maintenance.py:23
 #: bazzite_portal/ui/maintenance.py:1004 bazzite_portal/ui/maintenance.py:1165
 #: bazzite_portal/ui/maintenance.py:1421 bazzite_portal/ui/system_info.py:19
 #: bazzite_portal/ui/system_info.py:32 bazzite_portal/ui/system_info.py:43
@@ -392,7 +400,7 @@ msgid "Open Updates to inspect the operation log."
 msgstr "Ir para Atualizações para inspecionar os registros."
 
 #: bazzite_portal/services/agent.py:474 bazzite_portal/ui/application.py:580
-#: bazzite_portal/ui/application.py:763 bazzite_portal/ui/application.py:3687
+#: bazzite_portal/ui/application.py:763 bazzite_portal/ui/application.py:3701
 msgid "Open Updates"
 msgstr "Ir para Atualizações"
 
@@ -414,13 +422,13 @@ msgstr "Outra operação já está pendente."
 msgid "Operation request failed."
 msgstr "O pedido de execução falhou."
 
-#: bazzite_portal/services/agent.py:770 bazzite_portal/ui/application.py:2523
+#: bazzite_portal/services/agent.py:770 bazzite_portal/ui/application.py:2537
 msgid "Could not read update status. Open Logs for details."
 msgstr ""
 "Não foi possível obter o status de atualização. Para mais detalhes, "
 "verifique os registros do sistema."
 
-#: bazzite_portal/services/tray.py:288 bazzite_portal/updates/model.py:366
+#: bazzite_portal/services/tray.py:288 bazzite_portal/updates/model.py:383
 msgid "Updating"
 msgstr "Atualizando"
 
@@ -463,10 +471,10 @@ msgstr "Ignorar"
 #: bazzite_portal/ui/application.py:716 bazzite_portal/ui/application.py:727
 #: bazzite_portal/ui/application.py:802 bazzite_portal/ui/application.py:1369
 #: bazzite_portal/ui/application.py:1505 bazzite_portal/ui/application.py:1812
-#: bazzite_portal/ui/application.py:3469 bazzite_portal/ui/application.py:3541
-#: bazzite_portal/ui/application.py:3546 bazzite_portal/ui/application.py:3549
-#: bazzite_portal/ui/application.py:3559 bazzite_portal/ui/application.py:3599
-#: bazzite_portal/ui/application.py:3624
+#: bazzite_portal/ui/application.py:3483 bazzite_portal/ui/application.py:3555
+#: bazzite_portal/ui/application.py:3560 bazzite_portal/ui/application.py:3563
+#: bazzite_portal/ui/application.py:3573 bazzite_portal/ui/application.py:3613
+#: bazzite_portal/ui/application.py:3638
 msgid "Home"
 msgstr "Início"
 
@@ -478,10 +486,10 @@ msgstr "Início"
 #: bazzite_portal/ui/application.py:1502 bazzite_portal/ui/application.py:1508
 #: bazzite_portal/ui/application.py:1708 bazzite_portal/ui/application.py:1812
 #: bazzite_portal/ui/application.py:1814 bazzite_portal/ui/application.py:1958
-#: bazzite_portal/ui/application.py:3259 bazzite_portal/ui/application.py:3374
-#: bazzite_portal/ui/application.py:3438 bazzite_portal/ui/application.py:3493
-#: bazzite_portal/ui/application.py:3543 bazzite_portal/ui/application.py:3552
-#: bazzite_portal/ui/application.py:3563 bazzite_portal/ui/application.py:3579
+#: bazzite_portal/ui/application.py:3273 bazzite_portal/ui/application.py:3388
+#: bazzite_portal/ui/application.py:3452 bazzite_portal/ui/application.py:3507
+#: bazzite_portal/ui/application.py:3557 bazzite_portal/ui/application.py:3566
+#: bazzite_portal/ui/application.py:3577 bazzite_portal/ui/application.py:3593
 msgid "Tools"
 msgstr "Ferramentas"
 
@@ -490,11 +498,11 @@ msgstr "Ferramentas"
 #: bazzite_portal/ui/application.py:663 bazzite_portal/ui/application.py:665
 #: bazzite_portal/ui/application.py:705 bazzite_portal/ui/application.py:710
 #: bazzite_portal/ui/application.py:766 bazzite_portal/ui/application.py:2058
-#: bazzite_portal/ui/application.py:2336 bazzite_portal/ui/application.py:2442
-#: bazzite_portal/ui/application.py:3457 bazzite_portal/ui/application.py:3560
-#: bazzite_portal/ui/application.py:3573 bazzite_portal/ui/application.py:3596
-#: bazzite_portal/ui/application.py:3695 bazzite_portal/ui/application.py:3715
-#: bazzite_portal/ui/application.py:3730
+#: bazzite_portal/ui/application.py:2343 bazzite_portal/ui/application.py:2449
+#: bazzite_portal/ui/application.py:3471 bazzite_portal/ui/application.py:3574
+#: bazzite_portal/ui/application.py:3587 bazzite_portal/ui/application.py:3610
+#: bazzite_portal/ui/application.py:3709 bazzite_portal/ui/application.py:3729
+#: bazzite_portal/ui/application.py:3744
 #: packaging/io.github.Xarishark.bazzite_portal.desktop:16
 msgid "Updates"
 msgstr "Atualizações"
@@ -502,11 +510,11 @@ msgstr "Atualizações"
 #: bazzite_portal/ui/application.py:43 bazzite_portal/ui/application.py:686
 #: bazzite_portal/ui/application.py:694 bazzite_portal/ui/application.py:695
 #: bazzite_portal/ui/application.py:700 bazzite_portal/ui/application.py:774
-#: bazzite_portal/ui/application.py:2134 bazzite_portal/ui/application.py:3449
-#: bazzite_portal/ui/application.py:3561 bazzite_portal/ui/application.py:3587
+#: bazzite_portal/ui/application.py:2134 bazzite_portal/ui/application.py:3463
+#: bazzite_portal/ui/application.py:3575 bazzite_portal/ui/application.py:3601
 #: bazzite_portal/ui/maintenance.py:209 bazzite_portal/ui/maintenance.py:761
 #: bazzite_portal/ui/maintenance.py:777 bazzite_portal/ui/maintenance.py:793
-#: bazzite_portal/ui/maintenance.py:801 bazzite_portal/updates/model.py:17
+#: bazzite_portal/ui/maintenance.py:801 bazzite_portal/updates/model.py:24
 msgid "System"
 msgstr "Sistema"
 
@@ -520,14 +528,14 @@ msgid "Troubleshooting"
 msgstr "Solução de Problemas"
 
 #: bazzite_portal/ui/application.py:43 bazzite_portal/ui/application.py:47
-#: bazzite_portal/ui/application.py:777 bazzite_portal/ui/application.py:2633
-#: bazzite_portal/ui/application.py:2666
+#: bazzite_portal/ui/application.py:777 bazzite_portal/ui/application.py:2647
+#: bazzite_portal/ui/application.py:2680
 msgid "Community"
 msgstr "Comunidade"
 
 #: bazzite_portal/ui/application.py:43 bazzite_portal/ui/application.py:48
-#: bazzite_portal/ui/application.py:778 bazzite_portal/ui/application.py:2669
-#: bazzite_portal/ui/application.py:2684
+#: bazzite_portal/ui/application.py:778 bazzite_portal/ui/application.py:2683
+#: bazzite_portal/ui/application.py:2698
 msgid "Announcements"
 msgstr "Notícias"
 
@@ -580,9 +588,9 @@ msgstr "Nenhum registro"
 
 #: bazzite_portal/ui/application.py:312 bazzite_portal/ui/application.py:316
 #: bazzite_portal/ui/application.py:317 bazzite_portal/ui/application.py:1176
-#: bazzite_portal/ui/application.py:1184 bazzite_portal/ui/application.py:3592
-#: bazzite_portal/ui/application.py:3603 bazzite_portal/ui/application.py:3611
-#: bazzite_portal/ui/application.py:3614 bazzite_portal/ui/image_wizard.py:168
+#: bazzite_portal/ui/application.py:1184 bazzite_portal/ui/application.py:3606
+#: bazzite_portal/ui/application.py:3617 bazzite_portal/ui/application.py:3625
+#: bazzite_portal/ui/application.py:3628 bazzite_portal/ui/image_wizard.py:168
 #: bazzite_portal/ui/image_wizard.py:169 bazzite_portal/ui/image_wizard.py:173
 #: bazzite_portal/ui/maintenance.py:1085 bazzite_portal/ui/maintenance.py:1270
 msgid "Back"
@@ -595,7 +603,7 @@ msgstr ""
 "Direção via controle indisponível. Reconecte seu controle e tente novamente."
 
 #: bazzite_portal/ui/application.py:371 bazzite_portal/ui/application.py:1428
-#: bazzite_portal/ui/application.py:3011 bazzite_portal/ui/application.py:3100
+#: bazzite_portal/ui/application.py:3025 bazzite_portal/ui/application.py:3114
 msgid "Could not save app preferences. Open Logs for details."
 msgstr ""
 "Não foi possível salvar suas preferências. Para mais detalhes, verifique "
@@ -604,19 +612,19 @@ msgstr ""
 #: bazzite_portal/ui/application.py:522 bazzite_portal/ui/application.py:857
 #: bazzite_portal/ui/application.py:1847 bazzite_portal/ui/application.py:1850
 #: bazzite_portal/ui/application.py:1861 bazzite_portal/ui/application.py:1870
-#: bazzite_portal/ui/application.py:2627
+#: bazzite_portal/ui/application.py:2641
 msgid "Yes"
 msgstr "Sim"
 
 #: bazzite_portal/ui/application.py:522 bazzite_portal/ui/application.py:856
 #: bazzite_portal/ui/application.py:1847 bazzite_portal/ui/application.py:1850
-#: bazzite_portal/ui/application.py:1861 bazzite_portal/ui/application.py:2627
+#: bazzite_portal/ui/application.py:1861 bazzite_portal/ui/application.py:2641
 msgid "No"
 msgstr "Não"
 
 #: bazzite_portal/ui/application.py:551 bazzite_portal/ui/application.py:1176
-#: bazzite_portal/ui/application.py:1901 bazzite_portal/ui/application.py:3591
-#: bazzite_portal/ui/application.py:3611 bazzite_portal/ui/image_wizard.py:253
+#: bazzite_portal/ui/application.py:1901 bazzite_portal/ui/application.py:3605
+#: bazzite_portal/ui/application.py:3625 bazzite_portal/ui/image_wizard.py:253
 #: bazzite_portal/ui/maintenance.py:1249
 msgid "Select"
 msgstr "Selecionar"
@@ -644,12 +652,12 @@ msgid "The request failed. Open Logs for details."
 msgstr ""
 "Falha no pedido. Para mais detalhes, verifique seus registros do sistema."
 
-#: bazzite_portal/ui/application.py:747 bazzite_portal/ui/application.py:2487
+#: bazzite_portal/ui/application.py:747 bazzite_portal/ui/application.py:2494
 #, python-brace-format
 msgid "Update {bazzite} and Apps"
 msgstr "Atualizar o {bazzite} e Programas"
 
-#: bazzite_portal/ui/application.py:747 bazzite_portal/ui/application.py:2508
+#: bazzite_portal/ui/application.py:747 bazzite_portal/ui/application.py:2521
 msgid "Update your system and installed apps."
 msgstr "Atualiza o sistema e seus aplicativos."
 
@@ -686,12 +694,12 @@ msgstr ""
 msgid "{bazzite} documentation, website, and community links."
 msgstr "Documentação do {bazzite}, o site, e links da comunidade."
 
-#: bazzite_portal/ui/application.py:778 bazzite_portal/ui/application.py:2711
+#: bazzite_portal/ui/application.py:778 bazzite_portal/ui/application.py:2725
 #, python-brace-format
 msgid "View {bazzite} release and project announcements."
 msgstr "Veja notícias e lançamentos do {bazzite}."
 
-#: bazzite_portal/ui/application.py:789 bazzite_portal/ui/application.py:2712
+#: bazzite_portal/ui/application.py:789 bazzite_portal/ui/application.py:2726
 msgid "The configuration file for this category is missing or invalid."
 msgstr ""
 "O arquivo de configuração desta categoria está indisponível ou é inválido."
@@ -808,7 +816,7 @@ msgstr ""
 "Seu progresso, jogos, configurações, músicas e instalações do {proton} não "
 "serão afetados."
 
-#: bazzite_portal/ui/application.py:1002 bazzite_portal/ui/application.py:2572
+#: bazzite_portal/ui/application.py:1002 bazzite_portal/ui/application.py:2586
 #: bazzite_portal/ui/image_wizard.py:177 bazzite_portal/ui/maintenance.py:1526
 #: bazzite_portal/ui/maintenance.py:1545
 msgid "Cancel"
@@ -904,7 +912,7 @@ msgstr ""
 "verifique seus registros do sistema."
 
 #: bazzite_portal/ui/application.py:1176 bazzite_portal/ui/application.py:1180
-#: bazzite_portal/ui/application.py:3609 bazzite_portal/ui/maintenance.py:1270
+#: bazzite_portal/ui/application.py:3623 bazzite_portal/ui/maintenance.py:1270
 #: bazzite_portal/ui/widgets.py:101 bazzite_portal/ui/widgets.py:140
 msgid "D-pad Move"
 msgstr "Mover com Direcional Digital"
@@ -928,8 +936,8 @@ msgstr "{action}. Para mais detalhes, verifique os registros do sistema."
 msgid "The {github} issue form could not be prepared."
 msgstr "Não foi possível preparar o formulário de issue do {github}."
 
-#: bazzite_portal/ui/application.py:1274 bazzite_portal/ui/application.py:2588
-#: bazzite_portal/ui/application.py:2818 bazzite_portal/ui/application.py:3254
+#: bazzite_portal/ui/application.py:1274 bazzite_portal/ui/application.py:2602
+#: bazzite_portal/ui/application.py:2832 bazzite_portal/ui/application.py:3268
 msgid "Could not open link"
 msgstr "Não foi possível abrir o link"
 
@@ -958,8 +966,8 @@ msgstr ""
 "la não executará qualquer comando."
 
 #: bazzite_portal/ui/application.py:1407 bazzite_portal/ui/application.py:1683
-#: bazzite_portal/ui/application.py:1684 bazzite_portal/ui/application.py:3583
-#: bazzite_portal/ui/application.py:3594
+#: bazzite_portal/ui/application.py:1684 bazzite_portal/ui/application.py:3597
+#: bazzite_portal/ui/application.py:3608
 msgid "Unpin"
 msgstr "Desafixar"
 
@@ -1019,7 +1027,7 @@ msgid "Pin unavailable: missing or ambiguous ID"
 msgstr "Fixagem indisponível: ID ausente ou ambíguo"
 
 #: bazzite_portal/ui/application.py:1683 bazzite_portal/ui/application.py:1684
-#: bazzite_portal/ui/application.py:3583 bazzite_portal/ui/application.py:3594
+#: bazzite_portal/ui/application.py:3597 bazzite_portal/ui/application.py:3608
 msgid "Pin"
 msgstr "Fixar"
 
@@ -1049,7 +1057,7 @@ msgid "Run"
 msgstr "Executar"
 
 #: bazzite_portal/ui/application.py:1996 bazzite_portal/ui/application.py:1998
-#: bazzite_portal/ui/application.py:2534
+#: bazzite_portal/ui/application.py:2548
 msgid "Update"
 msgstr "Atualizar"
 
@@ -1061,11 +1069,11 @@ msgstr "Registro de alterações"
 msgid "No log output available yet."
 msgstr "Nenhum registro disponível ainda."
 
-#: bazzite_portal/ui/application.py:2036 bazzite_portal/ui/application.py:2477
+#: bazzite_portal/ui/application.py:2036 bazzite_portal/ui/application.py:2484
 msgid "Update log"
 msgstr "Registros de atualização"
 
-#: bazzite_portal/ui/application.py:2054 bazzite_portal/ui/application.py:2514
+#: bazzite_portal/ui/application.py:2054 bazzite_portal/ui/application.py:2527
 #, python-brace-format
 msgid ""
 "An {rpm_ostree} transaction is active. Wait for it to finish before updating "
@@ -1107,7 +1115,7 @@ msgstr "Em andamento"
 msgid "Status unavailable"
 msgstr "Status indisponível"
 
-#: bazzite_portal/ui/application.py:2132 bazzite_portal/ui/application.py:2498
+#: bazzite_portal/ui/application.py:2132 bazzite_portal/ui/application.py:2505
 msgid "Update step"
 msgstr "Etapa de atualização"
 
@@ -1138,24 +1146,24 @@ msgstr "Atualizado"
 msgid "New version ready on next restart"
 msgstr "A nova versão será usada após reiniciar"
 
-#: bazzite_portal/ui/application.py:2152 bazzite_portal/updates/monitor.py:1475
+#: bazzite_portal/ui/application.py:2152 bazzite_portal/updates/monitor.py:1527
 msgid "Reading update progress…"
 msgstr "Verificando progresso na atualização…"
 
-#: bazzite_portal/ui/application.py:2174
+#: bazzite_portal/ui/application.py:2181
 msgid "Logs unavailable"
 msgstr "Registros indisponíveis"
 
-#: bazzite_portal/ui/application.py:2176
+#: bazzite_portal/ui/application.py:2183
 msgid "No module log output"
 msgstr "Nenhum registro de módulos presente"
 
-#: bazzite_portal/ui/application.py:2246
+#: bazzite_portal/ui/application.py:2253
 #, python-brace-format
 msgid "Restart {bazzite}?"
 msgstr "Reiniciar o {bazzite}?"
 
-#: bazzite_portal/ui/application.py:2246
+#: bazzite_portal/ui/application.py:2253
 #, python-brace-format
 msgid ""
 "All update steps have finished. Restart now to start the prepared {bazzite} "
@@ -1165,25 +1173,25 @@ msgstr ""
 "utilizar a versão pendente do {bazzite}. Antes de prosseguir, salve seu "
 "trabalho."
 
-#: bazzite_portal/ui/application.py:2246 bazzite_portal/ui/application.py:2532
+#: bazzite_portal/ui/application.py:2253 bazzite_portal/ui/application.py:2546
 msgid "Restart"
 msgstr "Reiniciar"
 
-#: bazzite_portal/ui/application.py:2303
+#: bazzite_portal/ui/application.py:2310
 msgid "This release has no written notes."
 msgstr "Não há notas escritas pra esta versão."
 
-#: bazzite_portal/ui/application.py:2307
+#: bazzite_portal/ui/application.py:2314
 msgid "Could not load the changelog. Try again later."
 msgstr ""
 "Não foi possível carregar as notas de atualização. Tente novamente mais "
 "tarde."
 
-#: bazzite_portal/ui/application.py:2307
+#: bazzite_portal/ui/application.py:2314
 msgid "No matching release notes were found."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2312 bazzite_portal/ui/application.py:2321
+#: bazzite_portal/ui/application.py:2319 bazzite_portal/ui/application.py:2328
 #: bazzite_portal/ui/maintenance.py:77 bazzite_portal/ui/maintenance.py:233
 #: bazzite_portal/ui/maintenance.py:247 bazzite_portal/ui/maintenance.py:249
 #: bazzite_portal/ui/maintenance.py:282 bazzite_portal/ui/maintenance.py:293
@@ -1191,269 +1199,269 @@ msgstr ""
 msgid "Next restart"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2313
+#: bazzite_portal/ui/application.py:2320
 msgid "Running now"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2321
+#: bazzite_portal/ui/application.py:2328
 msgid "Pending update"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2321
+#: bazzite_portal/ui/application.py:2328
 msgid "Installed version"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2326
+#: bazzite_portal/ui/application.py:2333
 msgid "No verified release version and channel are available."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2479 bazzite_portal/ui/application.py:2483
+#: bazzite_portal/ui/application.py:2486 bazzite_portal/ui/application.py:2490
 #: bazzite_portal/ui/maintenance.py:330
 msgid "Rolling back…"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2479
+#: bazzite_portal/ui/application.py:2486
 #, python-brace-format
 msgid "{bazzite} is updating…"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2481
+#: bazzite_portal/ui/application.py:2488
 msgid "Rebasing…"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2485
+#: bazzite_portal/ui/application.py:2492
 msgid "System operation in progress…"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2520
+#: bazzite_portal/ui/application.py:2534
 #, python-brace-format
 msgid ""
 "A system change is pending, but {app_name} could not verify it. Restart is "
 "unavailable until its status can be checked."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2522
+#: bazzite_portal/ui/application.py:2536
 #, python-brace-format
 msgid "{bazzite} updates are unavailable. Open Logs for details."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2528
+#: bazzite_portal/ui/application.py:2542
 msgid "Updating…"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2530
+#: bazzite_portal/ui/application.py:2544
 msgid "Busy"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2559
+#: bazzite_portal/ui/application.py:2573
 msgid "The update request could not be sent. Open Logs for details."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2562 bazzite_portal/ui/maintenance.py:313
+#: bazzite_portal/ui/application.py:2576 bazzite_portal/ui/maintenance.py:313
 #: bazzite_portal/ui/maintenance.py:523 bazzite_portal/ui/maintenance.py:603
 #: bazzite_portal/ui/maintenance.py:1452 bazzite_portal/ui/maintenance.py:1599
 #: bazzite_portal/ui/maintenance.py:1713
 msgid "System status is unavailable. Open Logs for details."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2586
+#: bazzite_portal/ui/application.py:2600
 msgid "Read the rebase documentation"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2633
+#: bazzite_portal/ui/application.py:2647
 #, python-brace-format
 msgid "Visit {bazzite} documentation, community spaces, and source code."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2634
+#: bazzite_portal/ui/application.py:2648
 msgid "Resources"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2669
+#: bazzite_portal/ui/application.py:2683
 #, python-brace-format
 msgid "{bazzite} release and project announcements."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2671 bazzite_portal/ui/application.py:2718
+#: bazzite_portal/ui/application.py:2685 bazzite_portal/ui/application.py:2732
 msgid "No announcements available"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2809
+#: bazzite_portal/ui/application.py:2823
 #, python-brace-format
 msgid "This community link is not a valid {https} address."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2823
+#: bazzite_portal/ui/application.py:2837
 msgid "Preferences"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2827
+#: bazzite_portal/ui/application.py:2841
 msgid "Open app at login"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2827
+#: bazzite_portal/ui/application.py:2841
 msgid "Open the window at login. Background monitoring starts independently."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2828
+#: bazzite_portal/ui/application.py:2842
 msgid "Hide notification area icon"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2828
+#: bazzite_portal/ui/application.py:2842
 msgid "Hide the update icon in the notification area."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2829
+#: bazzite_portal/ui/application.py:2843
 msgid "Show console during update"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2829
+#: bazzite_portal/ui/application.py:2843
 msgid "Show the console on the Updates screen. Intended for advanced users."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2830
+#: bazzite_portal/ui/application.py:2844
 #, python-brace-format
 msgid "Show disabled {uupd} steps"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2830
+#: bazzite_portal/ui/application.py:2844
 #, python-brace-format
 msgid "Display steps disabled in {uupd}. This does not enable them."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2831
+#: bazzite_portal/ui/application.py:2845
 msgid "Show unsupported rebase targets"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2832
+#: bazzite_portal/ui/application.py:2846
 #, python-brace-format
 msgid ""
 "Include other desktops and the {track} channel. Intended for advanced "
 "testing; these targets may cause problems."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2834
+#: bazzite_portal/ui/application.py:2848
 msgid "Don’t ask before running tools"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2834
+#: bazzite_portal/ui/application.py:2848
 msgid "Skip confirmation for tools that run without an options dialog."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2835
+#: bazzite_portal/ui/application.py:2849
 msgid "Always show controller prompts"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2835
+#: bazzite_portal/ui/application.py:2849
 msgid "Keep button prompts visible when no controller is connected."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2851 bazzite_portal/ui/application.py:3036
-#: bazzite_portal/ui/application.py:3084
+#: bazzite_portal/ui/application.py:2865 bazzite_portal/ui/application.py:3050
+#: bazzite_portal/ui/application.py:3098
 msgid "Automatic"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2852 bazzite_portal/ui/application.py:2859
+#: bazzite_portal/ui/application.py:2866 bazzite_portal/ui/application.py:2873
 msgid "Controller prompt style"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2852
+#: bazzite_portal/ui/application.py:2866
 msgid ""
 "Choose how controller buttons are drawn; controls keep the same actions."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2893
+#: bazzite_portal/ui/application.py:2907
 msgid "Notification icon theme"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2929
+#: bazzite_portal/ui/application.py:2943
 #, python-brace-format
 msgid "Add {app_name} to {steam}"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2930
+#: bazzite_portal/ui/application.py:2944
 #, python-brace-format
 msgid "Open this app from your {steam} library, including Gaming Mode."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2938
+#: bazzite_portal/ui/application.py:2952
 msgid "Local app data"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2939
+#: bazzite_portal/ui/application.py:2953
 msgid "Open app logs"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2939
+#: bazzite_portal/ui/application.py:2953
 msgid "Open the folder containing this app’s private logs."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2945
+#: bazzite_portal/ui/application.py:2959
 msgid "Clear local app data"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2945
+#: bazzite_portal/ui/application.py:2959
 msgid ""
 "Remove pins, preferences, and dismissed reminders. Running jobs are "
 "unaffected."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2948
+#: bazzite_portal/ui/application.py:2962
 msgid "Clear local app data?"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2948
+#: bazzite_portal/ui/application.py:2962
 msgid ""
 "Your pins, preferences, and dismissed reminders will be removed. System "
 "updates and their logs will not be changed."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2948
+#: bazzite_portal/ui/application.py:2962
 msgid "Clear data"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2951
+#: bazzite_portal/ui/application.py:2965
 msgid "About"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2952
+#: bazzite_portal/ui/application.py:2966
 #, python-brace-format
 msgid "About {app_name}"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2958 bazzite_portal/ui/application.py:3093
+#: bazzite_portal/ui/application.py:2972 bazzite_portal/ui/application.py:3107
 msgid "Could not save or load app preferences. Open Logs for details."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2975
+#: bazzite_portal/ui/application.py:2989
 #, python-brace-format
 msgid "{app_name} is already in your {steam} library."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2977
+#: bazzite_portal/ui/application.py:2991
 #, python-brace-format
 msgid "Added to {steam}."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2978
+#: bazzite_portal/ui/application.py:2992
 #, python-brace-format
 msgid "Add to {steam} requested."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:2981
+#: bazzite_portal/ui/application.py:2995
 #, python-brace-format
 msgid "Could not add {app_name} to {steam}. Open Logs for details."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:3000
+#: bazzite_portal/ui/application.py:3014
 msgid "Could not open the app logs folder."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:3023
+#: bazzite_portal/ui/application.py:3037
 msgid "Unsupported rebase targets"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:3024
+#: bazzite_portal/ui/application.py:3038
 #, python-brace-format
 msgid ""
 "Rebasing to unsupported targets, including other desktops and the {track} "
@@ -1462,48 +1470,48 @@ msgid ""
 "documentation for further information."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:3026
+#: bazzite_portal/ui/application.py:3040
 msgid "OK"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:3094
+#: bazzite_portal/ui/application.py:3108
 msgid "Local app data cleared."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:3107
+#: bazzite_portal/ui/application.py:3121
 #, python-brace-format
 msgid "Manage {bazzite} updates, tools, and system settings."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:3108
+#: bazzite_portal/ui/application.py:3122
 msgid "translator-credits"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:3263
+#: bazzite_portal/ui/application.py:3277
 msgid "The requested action is missing or ambiguous."
 msgstr ""
 
-#: bazzite_portal/ui/application.py:3572 bazzite_portal/ui/widgets.py:94
+#: bazzite_portal/ui/application.py:3586 bazzite_portal/ui/widgets.py:94
 #: bazzite_portal/ui/widgets.py:102
 msgid "Move"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:3577 bazzite_portal/ui/application.py:3589
+#: bazzite_portal/ui/application.py:3591 bazzite_portal/ui/application.py:3603
 #: bazzite_portal/ui/maintenance.py:1085 bazzite_portal/ui/widgets.py:94
 #: bazzite_portal/ui/widgets.py:102
 msgid "Scroll"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:3597 bazzite_portal/ui/application.py:3601
+#: bazzite_portal/ui/application.py:3611 bazzite_portal/ui/application.py:3615
 #: bazzite_portal/ui/widgets.py:101
 msgid "D-pad Scroll"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:3612
+#: bazzite_portal/ui/application.py:3626
 msgid "Review selected"
 msgstr ""
 
-#: bazzite_portal/ui/application.py:3688
+#: bazzite_portal/ui/application.py:3702
 msgid "Open a Portal tool"
 msgstr ""
 
@@ -1917,7 +1925,7 @@ msgstr ""
 msgid "Rollback cancellation failed"
 msgstr ""
 
-#: bazzite_portal/ui/maintenance.py:334 bazzite_portal/updates/monitor.py:387
+#: bazzite_portal/ui/maintenance.py:334 bazzite_portal/updates/monitor.py:412
 msgid "Rollback failed"
 msgstr ""
 
@@ -2365,7 +2373,7 @@ msgstr ""
 msgid "Deleting pinned deployment…"
 msgstr ""
 
-#: bazzite_portal/ui/maintenance.py:1475 bazzite_portal/updates/monitor.py:2114
+#: bazzite_portal/ui/maintenance.py:1475 bazzite_portal/updates/monitor.py:2185
 msgid "Pinned deployment deleted"
 msgstr ""
 
@@ -2453,7 +2461,7 @@ msgstr ""
 msgid "A release channel rebase request is already in progress."
 msgstr ""
 
-#: bazzite_portal/ui/maintenance.py:1721 bazzite_portal/updates/monitor.py:2054
+#: bazzite_portal/ui/maintenance.py:1721 bazzite_portal/updates/monitor.py:2125
 msgid "A release channel rebase is already running."
 msgstr ""
 
@@ -2588,294 +2596,317 @@ msgstr ""
 msgid "{title} · controller button"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:15
+#: bazzite_portal/updates/model.py:18
 msgid "Updates skipped because the network connection is metered."
 msgstr ""
 
-#: bazzite_portal/updates/model.py:17
+#: bazzite_portal/updates/model.py:21
+msgid ""
+"Another update was already running outside Bazzite Portal, so nothing was "
+"updated. Update again after it finishes."
+msgstr ""
+
+#: bazzite_portal/updates/model.py:22
+msgid "Another update was already running."
+msgstr ""
+
+#: bazzite_portal/updates/model.py:24
 msgid "Operating system"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:18
+#: bazzite_portal/updates/model.py:25
 msgid "CLI Apps"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:19
+#: bazzite_portal/updates/model.py:26
 msgid "System Apps"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:20
+#: bazzite_portal/updates/model.py:27
 #, python-brace-format
 msgid "Rootful {distrobox} containers"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:130 bazzite_portal/updates/model.py:511
+#: bazzite_portal/updates/model.py:147 bazzite_portal/updates/model.py:548
 msgid "An update module failed"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:200 bazzite_portal/updates/model.py:313
-#: bazzite_portal/updates/model.py:329
+#: bazzite_portal/updates/model.py:217 bazzite_portal/updates/model.py:330
+#: bazzite_portal/updates/model.py:346
 msgid "Downloading"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:200
+#: bazzite_portal/updates/model.py:217
 msgid "Importing"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:200
+#: bazzite_portal/updates/model.py:217
 msgid "Deploying"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:205
+#: bazzite_portal/updates/model.py:222
 msgid "Downloading layers"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:209 bazzite_portal/updates/model.py:226
+#: bazzite_portal/updates/model.py:226 bazzite_portal/updates/model.py:243
 #, python-brace-format
 msgid "Downloading layers · {current} of {total}"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:229
+#: bazzite_portal/updates/model.py:246
 msgid "Checking out system tree"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:230
+#: bazzite_portal/updates/model.py:247
 msgid "Importing package metadata"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:231
+#: bazzite_portal/updates/model.py:248
 msgid "Resolving dependencies"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:232
+#: bazzite_portal/updates/model.py:249
 msgid "Checking out packages"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:233
+#: bazzite_portal/updates/model.py:250
 msgid "Running system user setup"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:234
+#: bazzite_portal/updates/model.py:251
 msgid "Running pre-install scripts"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:235
+#: bazzite_portal/updates/model.py:252
 msgid "Running post-install scripts"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:236
+#: bazzite_portal/updates/model.py:253
 msgid "Running post-transaction scripts"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:237
+#: bazzite_portal/updates/model.py:254
 msgid "Writing package database"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:238
+#: bazzite_portal/updates/model.py:255
 msgid "Finalizing system deployment"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:239
+#: bazzite_portal/updates/model.py:256
 msgid "Generating boot image"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:240
+#: bazzite_portal/updates/model.py:257
 msgid "Preparing deployment for restart"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:241
+#: bazzite_portal/updates/model.py:258
 msgid "Migrating package cache"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:251
+#: bazzite_portal/updates/model.py:268
 msgid "Downloading system changes"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:252
+#: bazzite_portal/updates/model.py:269
 msgid "Downloading system metadata"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:253
+#: bazzite_portal/updates/model.py:270
 msgid "Downloading system objects"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:254
+#: bazzite_portal/updates/model.py:271
 msgid "Writing system objects"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:255
+#: bazzite_portal/updates/model.py:272
 msgid "Scanning system metadata"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:283
+#: bazzite_portal/updates/model.py:300
 #, python-brace-format
 msgid "Updating {homebrew} dependencies"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:336
+#: bazzite_portal/updates/model.py:353
 #, python-brace-format
 msgid "Upgrading {package}"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:368
+#: bazzite_portal/updates/model.py:385
 #, python-brace-format
 msgid "Updating {homebrew}"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:488
+#: bazzite_portal/updates/model.py:525
 msgid "Preparing system update"
 msgstr ""
 
-#: bazzite_portal/updates/model.py:554
+#: bazzite_portal/updates/model.py:597
 #, python-brace-format
 msgid "Disabled in {uupd} configuration."
 msgstr ""
 
-#: bazzite_portal/updates/model.py:557
+#: bazzite_portal/updates/model.py:600
 #, python-brace-format
 msgid "Enabled by {uupd} configuration; runtime eligibility is not checked."
 msgstr ""
 
-#: bazzite_portal/updates/model.py:582
+#: bazzite_portal/updates/model.py:613
+msgid ""
+"There hasn't been an update in over a month. Update now to get the latest "
+"fixes."
+msgstr ""
+
+#: bazzite_portal/updates/model.py:666
+#, python-brace-format
+msgid ""
+"Some Brew apps need administrator rights and were skipped: {apps}. To update "
+"them, run in a terminal: brew upgrade --cask {command}"
+msgstr ""
+
+#: bazzite_portal/updates/model.py:682
 #, python-brace-format
 msgid "{uupd} has not reported a result for this step."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:721
+#: bazzite_portal/updates/monitor.py:746
 msgid "Deployment operation failed."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:848 bazzite_portal/updates/monitor.py:2045
+#: bazzite_portal/updates/monitor.py:873 bazzite_portal/updates/monitor.py:2116
 msgid "Saved-deployment deletion is running. Wait for it to finish."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:850 bazzite_portal/updates/monitor.py:2047
+#: bazzite_portal/updates/monitor.py:875 bazzite_portal/updates/monitor.py:2118
 #, python-brace-format
 msgid "{bazzite} is changing images. Wait for it to finish."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:1108
+#: bazzite_portal/updates/monitor.py:1134
 msgid ""
 "Previous request could not be confirmed. No operation is currently running. "
 "Try again."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:1359
+#: bazzite_portal/updates/monitor.py:1410
 msgid "Another system operation is running or its state could not be verified."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:1434
+#: bazzite_portal/updates/monitor.py:1486
 msgid "Management status could not be refreshed."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:1675
-#: bazzite_portal/updates/monitor.py:1685
+#: bazzite_portal/updates/monitor.py:1729
+#: bazzite_portal/updates/monitor.py:1744
 msgid "This update module reported a failure."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:1855
-#: bazzite_portal/updates/monitor.py:1935
-#: bazzite_portal/updates/monitor.py:1967
-#: bazzite_portal/updates/monitor.py:1995
-#: bazzite_portal/updates/monitor.py:2019
-#: bazzite_portal/updates/monitor.py:2119
+#: bazzite_portal/updates/monitor.py:1924
+#: bazzite_portal/updates/monitor.py:2006
+#: bazzite_portal/updates/monitor.py:2038
+#: bazzite_portal/updates/monitor.py:2066
+#: bazzite_portal/updates/monitor.py:2090
+#: bazzite_portal/updates/monitor.py:2190
 #, python-brace-format
 msgid "{bazzite} is changing update channels. Wait for it to finish."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:1857
-#: bazzite_portal/updates/monitor.py:2121
+#: bazzite_portal/updates/monitor.py:1926
+#: bazzite_portal/updates/monitor.py:2192
 msgid "Pending-deployment cancellation is running. Wait for it to finish."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:1859
-#: bazzite_portal/updates/monitor.py:2123
+#: bazzite_portal/updates/monitor.py:1928
+#: bazzite_portal/updates/monitor.py:2194
 msgid "Package-layer removal is running. Wait for it to finish."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:1861
-#: bazzite_portal/updates/monitor.py:2131
+#: bazzite_portal/updates/monitor.py:1930
+#: bazzite_portal/updates/monitor.py:2202
 msgid "Download-cache cleanup is running. Wait for it to finish."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:1863
-#: bazzite_portal/updates/monitor.py:2133
+#: bazzite_portal/updates/monitor.py:1932
+#: bazzite_portal/updates/monitor.py:2204
 msgid ""
 "Another deployment-management operation is running. Wait for it to finish."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:1892
+#: bazzite_portal/updates/monitor.py:1963
 #, python-brace-format
 msgid "An {rpm_ostree} transaction is active. Wait for it to finish."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:1917
-#: bazzite_portal/updates/monitor.py:2021
-#: bazzite_portal/updates/monitor.py:2058
-#: bazzite_portal/updates/monitor.py:2090
-#: bazzite_portal/updates/monitor.py:2109
+#: bazzite_portal/updates/monitor.py:1988
+#: bazzite_portal/updates/monitor.py:2092
+#: bazzite_portal/updates/monitor.py:2129
+#: bazzite_portal/updates/monitor.py:2161
+#: bazzite_portal/updates/monitor.py:2180
 msgid "Another maintenance operation is running."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:1933
+#: bazzite_portal/updates/monitor.py:2004
 msgid "The pending deployment changed after confirmation."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:1937
+#: bazzite_portal/updates/monitor.py:2008
 msgid "Pending-deployment cancellation is already running."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:1939
+#: bazzite_portal/updates/monitor.py:2010
 msgid "Package-layer removal is already running."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:1941
-#: bazzite_portal/updates/monitor.py:1971
-#: bazzite_portal/updates/monitor.py:1999
+#: bazzite_portal/updates/monitor.py:2012
+#: bazzite_portal/updates/monitor.py:2042
+#: bazzite_portal/updates/monitor.py:2070
 msgid "Download-cache cleanup is already running."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:1965
-#: bazzite_portal/updates/monitor.py:1991
+#: bazzite_portal/updates/monitor.py:2036
+#: bazzite_portal/updates/monitor.py:2062
 msgid "The requested package list changed after confirmation."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:1969
-#: bazzite_portal/updates/monitor.py:1997
+#: bazzite_portal/updates/monitor.py:2040
+#: bazzite_portal/updates/monitor.py:2068
 msgid "A package-layer or pending-deployment operation is already running."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:1982
+#: bazzite_portal/updates/monitor.py:2053
 msgid "Choose one or more requested packages to remove."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:2017
+#: bazzite_portal/updates/monitor.py:2088
 msgid ""
 "The deployments or imported image references changed after confirmation."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:2056
-#: bazzite_portal/updates/monitor.py:2086
+#: bazzite_portal/updates/monitor.py:2127
+#: bazzite_portal/updates/monitor.py:2157
 msgid "The running deployment changed after confirmation."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:2073
+#: bazzite_portal/updates/monitor.py:2144
 msgid "An image rebase is already running."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:2088
+#: bazzite_portal/updates/monitor.py:2159
 msgid "Another deployment operation is already running."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:2104
+#: bazzite_portal/updates/monitor.py:2175
 msgid "Deployment deletion is already running or could not be verified."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:2106
+#: bazzite_portal/updates/monitor.py:2177
 msgid "The deployment list changed after confirmation."
 msgstr ""
 
-#: bazzite_portal/updates/monitor.py:2129
+#: bazzite_portal/updates/monitor.py:2200
 msgid "There is no pending deployment to restart into."
 msgstr ""
 
