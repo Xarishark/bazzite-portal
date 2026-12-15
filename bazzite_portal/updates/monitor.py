@@ -39,7 +39,9 @@ from bazzite_portal.maintenance import deployments as deployments_backend
 from bazzite_portal.maintenance import runtime as maintenance_runtime
 from bazzite_portal.core.i18n import C_, N_
 
-UUPD_CONFIG_PATH = "/etc/uupd/config.json"
+# UUPD reads the first of these that exists: an admin override in /etc, then
+# the image default in /usr (Bazzite ships its UUPD settings there).
+UUPD_CONFIG_PATHS = ("/etc/uupd/config.json", "/usr/lib/uupd/config.json")
 MAX_UUPD_CONFIG_BYTES = 64 * 1024
 INVOCATION_ID = re.compile(r"^[0-9a-fA-F]{32}$")
 HISTORY_REFRESH_SECONDS = 300
@@ -83,17 +85,23 @@ def service_state(unit):
     return dict(line.split("=", 1) for line in text.splitlines() if "=" in line)
 
 
-def configured_module_plan(path=UUPD_CONFIG_PATH):
+def configured_module_plan(path=None):
     """Read UUPD configuration only; run on the monitor worker thread."""
-    try:
-        with open(path, "rb") as stream:
-            raw = stream.read(MAX_UUPD_CONFIG_BYTES + 1)
-    except FileNotFoundError:
-        # UUPD documents these modules as enabled by default when its default
-        # config file is absent. Runtime checks still decide what will run.
+    for candidate in UUPD_CONFIG_PATHS if path is None else (path,):
+        try:
+            with open(candidate, "rb") as stream:
+                raw = stream.read(MAX_UUPD_CONFIG_BYTES + 1)
+        except FileNotFoundError:
+            continue
+        except OSError:
+            # UUPD stops at the first file that exists, so an unreadable
+            # override does not fall through to the image default.
+            return []
+        break
+    else:
+        # UUPD documents these modules as enabled by default when no config
+        # file exists. Runtime checks still decide what will run.
         return planned_modules()
-    except OSError:
-        return []
     if len(raw) > MAX_UUPD_CONFIG_BYTES:
         return []
     try:
