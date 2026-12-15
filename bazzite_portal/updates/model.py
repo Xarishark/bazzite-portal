@@ -453,6 +453,11 @@ def update_event(line):
     msg = data.get("msg")
     if msg == "Skipping updates, network is metered" and data.get("module") is None:
         return {"kind": "skipped", "detail": METERED_SKIP_REASON}
+    if msg == "Hardware checks failed" and data.get("module") is None:
+        # UUPD's automatic run checks hardware first and exits with an error when
+        # a check fails, but nothing was attempted; systemd and the timer retry.
+        # The detail is UUPD's own English reason, kept for the Portal log only.
+        return {"kind": "skipped", "detail": _event_error(data.get("error")) or msg, "postponed": True}
     if msg in ("Error occurred starting external command", "Error occurred while waiting for external command"):
         module = data.get("module")
         if not isinstance(module, str) or module not in {key for key, _, _ in UUPD_MODULES}:
