@@ -7,9 +7,9 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://hosted.weblate.org/projects/bazzite-portal/app/"
 "\n"
 "POT-Creation-Date: 2026-12-15 21:05+0100\n"
-"PO-Revision-Date: 2026-12-17 10:02+0000\n"
-"Last-Translator: bittin1ddc447d824349b2 "
-"<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-24 03:51+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/bazzite-portal/"
 "app/sv/>\n"
 "Language: sv\n"
@@ -1703,7 +1703,7 @@ msgstr "Lyckades"
 
 #: bazzite_portal/ui/maintenance.py:36 bazzite_portal/ui/maintenance.py:1445
 msgid "Refresh"
-msgstr "Uppdatera systeminformationen"
+msgstr "Uppdatera"
 
 #: bazzite_portal/ui/maintenance.py:68
 #, python-brace-format
